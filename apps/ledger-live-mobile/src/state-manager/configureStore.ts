@@ -15,11 +15,30 @@ import { State } from "~/reducers/types";
 import { canPushDeviceIdsSelector, languageSelector } from "~/reducers/settings";
 import { getEnv } from "@ledgerhq/live-env";
 import { createFeatureFlagsMiddleware, type PartialFeatures } from "@shared/feature-flags";
+import { reducerRegistry } from "@shared/mobile-host-runtime";
 import { fetchRemoteFlags } from "~/firebase/remoteConfig";
 
 export const store = configureStore({
   reducer: reducers,
-  devTools: !!Config.DEBUG_RNDEBUGGER,
+  devTools: Config.DEBUG_RNDEBUGGER
+    ? {
+        stateSanitizer: <S>(state: S): S => {
+          const s = state as Record<string, unknown>;
+          const api = s.counterValuesApi as Record<string, unknown> | undefined;
+          if (!api?.queries) return state;
+          const queries = api.queries as Record<string, unknown>;
+          const key = "getCounterValueIdsSortedByMarketCap(undefined)";
+          if (!(key in queries)) return state;
+          return {
+            ...s,
+            counterValuesApi: {
+              ...api,
+              queries: { ...queries, [key]: "<<redacted: ~20k market cap IDs>>" },
+            },
+          } as S;
+        },
+      }
+    : false,
   middleware: getDefaultMiddleware =>
     applyLlmRTKApiMiddlewares(
       getDefaultMiddleware({ serializableCheck: false, immutableCheck: false }),
@@ -53,6 +72,8 @@ export const store = configureStore({
 
 export type StoreType = typeof store;
 export type AppDispatch = typeof store.dispatch;
+
+reducerRegistry.attachStore(store);
 
 setupListeners(store.dispatch, (dispatch, { onOnline, onOffline }) => {
   const unsubscribe = NetInfo.addEventListener(state => {
