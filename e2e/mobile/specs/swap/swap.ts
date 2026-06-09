@@ -5,8 +5,6 @@ import { performSwapUntilQuoteSelectionStep } from "../../utils/swapUtils";
 import { Account } from "@ledgerhq/live-common/e2e/enum/Account";
 import { setTeamOwner } from "../../helpers/allure/allure-helper";
 import { beforeAllFunctionSwap } from "./swap.setup";
-import { isIos } from "../../helpers/commonHelpers";
-import { device } from "detox";
 
 setEnv("DISABLE_TRANSACTION_BROADCAST", true);
 
@@ -55,13 +53,14 @@ export function runSwapTest(swap: SwapType, tmsLinks: string[], tags: string[]) 
       const provider = await app.swapLiveApp.selectExchange();
       await app.swapLiveApp.checkExchangeButtonHasProviderName(provider.uiName);
       await app.swapLiveApp.tapExecuteSwap(provider.uiName);
-      if (isIos()) await device.disableSynchronization();
-      try {
-        await app.swap.verifyAmountsAndAcceptSwap(swap, swapAmount);
-        await app.swap.waitForSuccessAndContinue();
-      } finally {
-        if (isIos()) await device.enableSynchronization();
-      }
+      await app.common.disableSynchronizationForiOS();
+
+      await app.swap.verifyAmountsAndAcceptSwap(swap, swapAmount);
+      await app.swap.waitForSuccessAndContinue();
+    });
+
+    afterAll(async () => {
+      await app.common.enableSynchronizationForiOS();
     });
   });
 }

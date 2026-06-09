@@ -7,9 +7,8 @@ import { SwapProvider } from "@ledgerhq/live-common/e2e/enum/Provider";
 import { Team } from "@ledgerhq/live-common/e2e/enum/Team";
 import { setEnv } from "@ledgerhq/live-env";
 import { beforeAllFunctionSwap } from "../swap.setup";
-import { isIos, isWallet40 } from "../../../helpers/commonHelpers";
+import { isWallet40 } from "../../../helpers/commonHelpers";
 import { setTeamOwner } from "../../../helpers/allure/allure-helper";
-import { device } from "detox";
 
 setEnv("DISABLE_TRANSACTION_BROADCAST", true);
 
@@ -119,17 +118,18 @@ export function runSwapWithDifferentSeedTest(
       const provider = await app.swapLiveApp.selectExchange();
       await app.swapLiveApp.checkExchangeButtonHasProviderName(provider.uiName);
       await app.swapLiveApp.tapExecuteSwap(provider.uiName);
-      if (isIos()) await device.disableSynchronization();
-      try {
-        if (errorMessage) {
-          await app.swapLiveApp.checkErrorMessage(errorMessage);
-        } else {
-          await app.swap.verifyAmountsAndAcceptSwapForDifferentSeed(swap, minAmount, errorMessage);
-          await app.swap.waitForSuccessAndContinue();
-        }
-      } finally {
-        if (isIos()) await device.enableSynchronization();
+      await app.common.disableSynchronizationForiOS();
+      if (errorMessage) {
+        await app.swapLiveApp.checkErrorMessage(errorMessage);
+      } else {
+        await app.swap.verifyAmountsAndAcceptSwapForDifferentSeed(swap, minAmount, errorMessage);
+        await app.swap.waitForSuccessAndContinue();
       }
+      await app.common.enableSynchronizationForiOS();
+    });
+
+    afterAll(async () => {
+      await app.common.enableSynchronizationForiOS();
     });
   });
 }
@@ -331,13 +331,13 @@ export function runUserRefusesTransactionTest(
       );
       const provider = await app.swapLiveApp.selectExchange();
       await app.swapLiveApp.tapExecuteSwap(provider.uiName);
-      if (isIos()) await device.disableSynchronization();
-      try {
-        await app.swap.verifyAmountsAndRejectSwap(rejectedSwap, minAmount);
-        await app.swapLiveApp.checkErrorMessage("Please retry or contact Ledger Support if in doubt");
-      } finally {
-        if (isIos()) await device.enableSynchronization();
-      }
+      await app.common.disableSynchronizationForiOS();
+      await app.swap.verifyAmountsAndRejectSwap(rejectedSwap, minAmount);
+      await app.swapLiveApp.checkErrorMessage("Please retry or contact Ledger Support if in doubt");
+    });
+
+    afterAll(async () => {
+      await app.common.enableSynchronizationForiOS();
     });
   });
 }
@@ -488,14 +488,14 @@ export function runSwapWithSendMaxTest(
 
       const provider = await app.swapLiveApp.selectExchange();
       await app.swapLiveApp.tapExecuteSwap(provider.uiName);
-      if (isIos()) await device.disableSynchronization();
-      try {
-        const swap = new Swap(fromAccount, toAccount, amountToSend);
-        await app.swap.verifyAmountsAndAcceptSwap(swap, amountToSend);
-        await app.swap.waitForSuccessAndContinue();
-      } finally {
-        if (isIos()) await device.enableSynchronization();
-      }
+      await app.common.disableSynchronizationForiOS();
+      const swap = new Swap(fromAccount, toAccount, amountToSend);
+      await app.swap.verifyAmountsAndAcceptSwap(swap, amountToSend);
+      await app.swap.waitForSuccessAndContinue();
+    });
+
+    afterAll(async () => {
+      await app.common.enableSynchronizationForiOS();
     });
   });
 }
