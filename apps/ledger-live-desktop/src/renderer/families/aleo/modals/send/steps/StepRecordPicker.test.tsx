@@ -33,6 +33,7 @@ jest.mock("@ledgerhq/live-common/currencies/index", () => ({
   ...jest.requireActual("@ledgerhq/live-common/currencies/index"),
 }));
 jest.mock("../../../shared/utils", () => ({
+  ...jest.requireActual("../../../shared/utils"),
   getAleoCurrencyConfig: jest.fn(),
 }));
 

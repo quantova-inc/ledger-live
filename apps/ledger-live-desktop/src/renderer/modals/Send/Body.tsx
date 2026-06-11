@@ -224,8 +224,11 @@ const Body = ({
   const [signed, setSigned] = useState(false);
   const currency = account ? getAccountCurrency(account) : undefined;
   const currencyName = currency ? currency.name : undefined;
+
+  const mainAccount = account ? getMainAccount(account, parentAccount) : null;
+  const mainCurrency = mainAccount ? getAccountCurrency(mainAccount) : undefined;
   const specific =
-    currency && isCryptoCurrency(currency) ? getLLDCoinFamily(currency.family) : null;
+    mainCurrency && isCryptoCurrency(mainCurrency) ? getLLDCoinFamily(mainCurrency.family) : null;
 
   const [defaultSteps] = useState(() => defaultCreateSteps(params.disableBacks));
   const customSteps = useMemo(() => {
@@ -283,7 +286,7 @@ const Body = ({
   }
   const error = transactionError || bridgeError;
   const stepperProps = {
-    title: stepId === "warning" ? t("common.information") : title ?? t("send.title"),
+    title: stepId === "warning" ? t("common.information") : (title ?? t("send.title")),
     modalName,
     stepId,
     steps,
