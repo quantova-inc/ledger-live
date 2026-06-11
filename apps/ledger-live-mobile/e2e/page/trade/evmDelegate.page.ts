@@ -19,9 +19,8 @@ export default class EvmDelegatePage {
     await device.disableSynchronization();
     try {
       await tapById(this.startStakeButtonId);
-    } catch (error) {
+    } finally {
       await device.enableSynchronization();
-      throw error;
     }
   }
 
