@@ -47,6 +47,7 @@ export interface AleoPublicTransaction {
   recipient_address: string;
   program_id: string;
   fee: number;
+  token_id?: string;
 }
 
 export interface AleoPublicTransactionDetailsResponse {
