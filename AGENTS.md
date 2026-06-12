@@ -15,6 +15,11 @@
 - Before finishing any agentic code change, run static checks for the affected scope
 - See [/docs/validate-before-finishing.md](/docs/validate-before-finishing.md)
 
+## Keep the external services catalog up to date
+
+- [/docs/services.md](/docs/services.md) lists every external service the apps contact (domain, how it's managed, scope/team).
+- When you add, remove, or change a service — a new entry in `libs/env/src/env.ts`, a hardcoded endpoint, a coin/family config change, or a new SDK dependency that phones home — update the matching table in `docs/services.md`.
+
 ## Read READMEs for packages where you're working
 
 See examples:
