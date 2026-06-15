@@ -28,7 +28,7 @@ export const usePageViewModel = (): PageViewModelResult => {
     shouldDisplayBrazePlacement,
     shouldDisplayAggregatedAssets,
   } = useWalletFeaturesConfig("desktop");
-  const isRightPanelEnabled = useRightPanelVisibility(pathname);
+  const isRightPanelEnabled = useRightPanelVisibility();
 
   const shouldRenderRightPanel =
     isRightPanelPage(pathname, { shouldDisplayAggregatedAssets }) && isRightPanelEnabled;
