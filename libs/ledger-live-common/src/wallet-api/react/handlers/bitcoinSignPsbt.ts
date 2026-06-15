@@ -63,7 +63,7 @@ export function createBitcoinSignPsbtHandler(
           let optimisticOperation: Operation = signedOperation.operation;
 
           const networkId =
-            account.type === "TokenAccount" ? account.token.parentCurrency.id : account.currency.id;
+            account.type === "TokenAccount" ? account.token.parentCurrencyId : account.currency.id;
 
           const broadcastTrackingData = {
             sourceCurrency:

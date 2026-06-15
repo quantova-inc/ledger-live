@@ -6,7 +6,8 @@ import type { Transport } from "@ledgerhq/wallet-api-core";
 import { first } from "rxjs/operators";
 import { Subject } from "rxjs";
 import { ThunkDispatch, UnknownAction } from "@reduxjs/toolkit";
-import { useFeatureFlags } from "../../featureFlags/FeatureFlagsContext";
+import { useFeatureFlags } from "@features/platform-feature-flags";
+import type { Feature, FeatureId } from "@shared/feature-flags";
 import { handlers as featureFlagsHandlers } from "../FeatureFlags";
 import openTransportAsSubject, { BidirectionalEvent } from "../../hw/openTransportAsSubject";
 import { useCurrenciesUnderFeatureFlag } from "../../modularDrawer/hooks/useCurrenciesUnderFeatureFlag";
@@ -145,7 +146,8 @@ export function useWalletAPIServer({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const dispatch = useDispatch<ThunkDispatch<any, any, UnknownAction>>();
   const { deactivatedCurrencyIds } = useCurrenciesUnderFeatureFlag();
-  const { getFeature } = useFeatureFlags();
+  const flags = useFeatureFlags();
+  const getFeature = useCallback((id: FeatureId): Feature | null => flags[id] ?? null, [flags]);
   const permission = usePermission(manifest);
   const transport = useTransport(webviewHook.postMessage);
   const [widgetLoaded, setWidgetLoaded] = useState(false);

@@ -46,7 +46,7 @@ export function createAccountListHandler(getDeps: () => HandlerDeps) {
       const accountCurrencyId =
         account.type === "TokenAccount" ? account.token.id : account.currency.id;
       const parentCurrencyId =
-        account.type === "TokenAccount" ? account.token.parentCurrency.id : account.currency.id;
+        account.type === "TokenAccount" ? account.token.parentCurrencyId : account.currency.id;
 
       const isAllowed =
         includeAllCurrencies ||

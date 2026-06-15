@@ -2,7 +2,6 @@ import { completeExchangeLogic } from "../exchange";
 import * as converters from "../../converters";
 import { Transaction as EvmTransaction } from "@ledgerhq/coin-evm/types/index";
 import BigNumber from "bignumber.js";
-import { setSupportedCurrencies } from "../../../currencies";
 import { setupMockCryptoAssetsStore } from "@ledgerhq/cryptoassets/cal-client/test-helpers";
 import {
   createContextContainingAccountId,
@@ -34,13 +33,6 @@ describe("completeExchangeLogic", () => {
   });
 
   const uiNavigation = jest.fn();
-  beforeAll(() => {
-    setSupportedCurrencies(["bitcoin", "ethereum"]);
-  });
-  afterAll(() => {
-    setSupportedCurrencies([]);
-  });
-
   beforeEach(() => {
     mockWalletAPICompleteExchangeRequested.mockClear();
     uiNavigation.mockClear();

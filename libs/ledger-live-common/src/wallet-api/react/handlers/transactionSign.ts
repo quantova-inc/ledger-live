@@ -18,7 +18,7 @@ export function createTransactionSignHandler(
       transaction,
       (account, parentAccount, signFlowInfos) => {
         currency =
-          account.type === "TokenAccount" ? account.token.parentCurrency.id : account.currency.id;
+          account.type === "TokenAccount" ? account.token.parentCurrencyId : account.currency.id;
         return new Promise((resolve, reject) => {
           let done = false;
           return uiTxSign({

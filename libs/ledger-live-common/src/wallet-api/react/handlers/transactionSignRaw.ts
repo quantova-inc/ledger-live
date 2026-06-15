@@ -56,7 +56,7 @@ export function createTransactionSignRawHandler(
           const mainAccount = getMainAccount(account, parentAccount);
 
           const networkId =
-            account.type === "TokenAccount" ? account.token.parentCurrency.id : account.currency.id;
+            account.type === "TokenAccount" ? account.token.parentCurrencyId : account.currency.id;
 
           const broadcastTrackingData = {
             sourceCurrency:

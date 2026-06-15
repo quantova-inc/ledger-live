@@ -1,7 +1,6 @@
 import { AppManifest, WalletAPITransaction } from "../../types";
 import {
   createFixtureAccount,
-  createFixtureCryptoCurrency,
   createFixtureTokenAccount,
 } from "../../../mock/fixtures/cryptoCurrencies";
 import { OperationType, SignedOperation, TokenAccount } from "@ledgerhq/types-live";
@@ -10,7 +9,7 @@ import { CryptoCurrency, TokenCurrency } from "@ledgerhq/types-cryptoassets";
 import { TrackingAPI } from "../../tracking";
 import { WalletAPIContext } from "../context";
 
-export { createFixtureAccount, createFixtureCryptoCurrency, createFixtureTokenAccount };
+export { createFixtureAccount, createFixtureTokenAccount };
 
 export function createWalletAPIEtherumTransaction(): WalletAPITransaction {
   return {
@@ -146,7 +145,7 @@ export function createTokenCurrency(): TokenCurrency {
     type: "TokenCurrency",
     id: "3",
     contractAddress: "",
-    parentCurrency: createFixtureCryptoCurrency("eth"),
+    parentCurrencyId: "ethereum",
     tokenType: "",
     name: "",
     ticker: "",
