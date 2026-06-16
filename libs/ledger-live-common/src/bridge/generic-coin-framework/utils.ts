@@ -46,6 +46,47 @@ export function bigNumberToBigIntDeep<T>(obj: T): BigNumberToBigIntDeep<T> {
   return obj as BigNumberToBigIntDeep<T>;
 }
 
+function toFeeDataFromUnknown(value: unknown): FeeData {
+  const read = (key: keyof FeeData): BigNumber | null => {
+    if (!value || typeof value !== "object" || !(key in value)) return null;
+    const raw = (value as Record<string, unknown>)[key];
+    if (typeof raw === "bigint" || typeof raw === "number" || typeof raw === "string") {
+      return new BigNumber(raw.toString());
+    }
+    return null;
+  };
+  return {
+    gasPrice: read("gasPrice"),
+    maxFeePerGas: read("maxFeePerGas"),
+    maxPriorityFeePerGas: read("maxPriorityFeePerGas"),
+    nextBaseFee: read("nextBaseFee"),
+  };
+}
+
+/**
+ * Converts the fee-estimation `gasOptions` (API shape, numeric values as bigint)
+ * into the transaction's `GasOptions` shape (BigNumber). Returns `undefined` when
+ * the value does not expose the expected slow/medium/fast structure, so families
+ * that don't produce gas options are left untouched.
+ */
+export function toGasOptionsFromUnknown(value: unknown): GasOptions | undefined {
+  if (
+    !value ||
+    typeof value !== "object" ||
+    !("slow" in value) ||
+    !("medium" in value) ||
+    !("fast" in value)
+  ) {
+    return undefined;
+  }
+  const options = value as Record<"slow" | "medium" | "fast", unknown>;
+  return {
+    slow: toFeeDataFromUnknown(options.slow),
+    medium: toFeeDataFromUnknown(options.medium),
+    fast: toFeeDataFromUnknown(options.fast),
+  };
+}
+
 export function findCryptoCurrencyByNetwork(network: string): CryptoCurrency | undefined {
   const networksRemap = {
     xrp: "ripple",

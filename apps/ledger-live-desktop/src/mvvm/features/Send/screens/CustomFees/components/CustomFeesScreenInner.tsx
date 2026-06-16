@@ -6,11 +6,8 @@ import {
   getAccountCurrency,
   getMainAccount,
 } from "@ledgerhq/ledger-wallet-framework/account/helpers";
-import { sendFeatures } from "@ledgerhq/live-common/bridge/descriptor/send/features";
 import { useStableGasOptions } from "@ledgerhq/live-common/flows/send/customFees/hooks/useStableGasOptions";
-import { isEvmTransaction } from "../../../utils/isEvmTransaction";
 import { CustomFeesScreenInnerBase } from "./CustomFeesScreenInnerBase";
-import { CustomFeesScreenInnerWithAmountPlugins } from "./CustomFeesScreenInnerWithAmountPlugins";
 
 type CustomFeesScreenInnerProps = Readonly<{
   account: AccountLike;
@@ -20,12 +17,6 @@ type CustomFeesScreenInnerProps = Readonly<{
   transactionActions: SendFlowTransactionActions;
   onConfirm: () => void;
 }>;
-
-const amountPluginTransactionGuards: Readonly<
-  Record<string, (transaction: Transaction) => boolean>
-> = {
-  evmGasOptionsSync: isEvmTransaction,
-};
 
 export function CustomFeesScreenInner({
   account,
@@ -40,33 +31,16 @@ export function CustomFeesScreenInner({
     [account, parentAccount],
   );
   const currency = useMemo(() => getAccountCurrency(mainAccount), [mainAccount]);
+  // Gas presets are synced onto the transaction upstream (Amount step effect);
+  // `useStableGasOptions` keeps them across `prepareTransaction` churn so the
+  // custom fees view can read them without any family-specific fetch.
   const stableTransaction = useStableGasOptions(transaction);
-  const amountPlugins = useMemo(() => sendFeatures.getAmountPlugins(currency), [currency]);
-  const evmTransaction = isEvmTransaction(stableTransaction) ? stableTransaction : null;
-  const hasSupportedAmountPlugin = amountPlugins.some(plugin =>
-    amountPluginTransactionGuards[plugin]?.(stableTransaction),
-  );
-
-  if (!hasSupportedAmountPlugin || !evmTransaction) {
-    return (
-      <CustomFeesScreenInnerBase
-        account={account}
-        parentAccount={parentAccount}
-        transaction={stableTransaction}
-        status={status}
-        currency={currency}
-        transactionActions={transactionActions}
-        onConfirm={onConfirm}
-      />
-    );
-  }
 
   return (
-    <CustomFeesScreenInnerWithAmountPlugins
+    <CustomFeesScreenInnerBase
       account={account}
       parentAccount={parentAccount}
-      stableTransaction={stableTransaction}
-      evmTransaction={evmTransaction}
+      transaction={stableTransaction}
       status={status}
       currency={currency}
       transactionActions={transactionActions}

@@ -1,7 +1,12 @@
 import { AccountBridge } from "@ledgerhq/types-live";
 import { getCoinModuleApi } from "./api";
 import { getBridgeApi } from "./bridge";
-import { bigNumberToBigIntDeep, extractBalances, transactionToIntent } from "./utils";
+import {
+  bigNumberToBigIntDeep,
+  extractBalances,
+  toGasOptionsFromUnknown,
+  transactionToIntent,
+} from "./utils";
 import BigNumber from "bignumber.js";
 import type { AssetInfo, FeeEstimation } from "@ledgerhq/coin-module-framework/api/types";
 import { decodeTokenAccountId } from "@ledgerhq/ledger-wallet-framework/account/index";
@@ -124,6 +129,14 @@ export function genericPrepareTransaction(
 
       for (const field of fieldsToPropagate) {
         propagateField(estimation, field, next);
+      }
+
+      // Surface the slow/medium/fast presets computed by the coin-module so the
+      // UI can render fee presets without ever fetching them itself. Only set
+      // when the estimation produced them, leaving other families untouched.
+      const gasOptions = toGasOptionsFromUnknown(estimation?.parameters?.gasOptions);
+      if (gasOptions) {
+        next.gasOptions = gasOptions;
       }
 
       if (
