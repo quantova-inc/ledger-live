@@ -1,7 +1,9 @@
 import { useCallback, useMemo, useState } from "react";
 import { useNavigate } from "react-router";
-import { useDispatch } from "LLD/hooks/redux";
+import { useDispatch, useSelector } from "LLD/hooks/redux";
+import { selectGenericAwarenessModalContentCardIdStatuses } from "~/renderer/reducers/genericAwarenessModalSlice";
 import {
+  clearGamDismissedContentCards,
   previewDevGenericAwarenessModalCard,
   replaceDevCardsInRedux,
   syncDevCardsToRedux,
@@ -46,6 +48,8 @@ export const useGenericAwarenessModalDevScreenViewModel = () => {
     createDevFormListKeys(createInitialFormState().items.length),
   );
   const [savedCards, setSavedCards] = useState(getDevGenericAwarenessModalCards);
+  const storeContentCardIds = useSelector(selectGenericAwarenessModalContentCardIdStatuses);
+  const hasGamDismissedIds = storeContentCardIds.some(entry => entry.dismissed);
 
   const campaignId = useMemo(
     () => resolveCampaignId(form.layout, form.trigger),
@@ -180,11 +184,17 @@ export const useGenericAwarenessModalDevScreenViewModel = () => {
     applyFormState(createInitialFormState(form.layout, form.trigger));
   }, [applyFormState, form.layout, form.trigger]);
 
+  const onClearGamDismissed = useCallback(() => {
+    dispatch(clearGamDismissedContentCards());
+  }, [dispatch]);
+
   return {
     form,
     campaignId,
     deeplink,
     savedCards,
+    storeContentCardIds,
+    hasGamDismissedIds,
     slideKeys,
     itemKeys,
     onBack,
@@ -203,6 +213,7 @@ export const useGenericAwarenessModalDevScreenViewModel = () => {
     onLoadSamples,
     onRemoveSavedCard,
     onResetFormDefaults,
+    onClearGamDismissed,
   };
 };
 

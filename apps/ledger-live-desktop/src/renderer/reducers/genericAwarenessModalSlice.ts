@@ -1,8 +1,43 @@
 import { createSelector, createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { getGenericAwarenessModalContentCard } from "@ledgerhq/live-common/genericAwarenessModal";
 import type { GenericAwarenessModalContentCard } from "@ledgerhq/live-common/genericAwarenessModal";
+import { isAppStartContentCardId } from "LLD/features/GenericAwarenessModal/utils/isAppStartContentCardId";
 import type { State } from "./index";
 import { dismissedContentCardsSelector } from "./settings";
+
+export type GenericAwarenessModalContentCardIdStatus = {
+  id: string;
+  inStore: boolean;
+  dismissed: boolean;
+};
+
+/** Dismissed campaign ids that belong to GAM (in store or APP_START). */
+export const getGamDismissedCampaignIds = (
+  contentCards: readonly GenericAwarenessModalContentCard[],
+  dismissedContentCards: Readonly<Record<string, number>> | undefined,
+): string[] => {
+  const dismissed = dismissedContentCards ?? {};
+  const storeIdSet = new Set(contentCards.map(card => card.id));
+  return Object.keys(dismissed)
+    .filter(id => storeIdSet.has(id) || isAppStartContentCardId(id))
+    .sort();
+};
+
+/** Union of stored GAM campaign ids and dismissed APP_START / in-store campaigns. */
+export const buildGenericAwarenessModalContentCardIdStatuses = (
+  contentCards: readonly GenericAwarenessModalContentCard[],
+  dismissedContentCards: Readonly<Record<string, number>> | undefined,
+): GenericAwarenessModalContentCardIdStatus[] => {
+  const dismissed = dismissedContentCards ?? {};
+  const storeIdSet = new Set(contentCards.map(card => card.id));
+  const allIds = new Set([...storeIdSet, ...getGamDismissedCampaignIds(contentCards, dismissed)]);
+
+  return [...allIds].sort().map(id => ({
+    id,
+    inStore: storeIdSet.has(id),
+    dismissed: id in dismissed,
+  }));
+};
 
 export type GenericAwarenessModalSliceState = {
   contentCards: GenericAwarenessModalContentCard[];
@@ -89,6 +124,12 @@ export const selectGenericAwarenessModalContentCardByCampaignId = createSelector
   selectGenericAwarenessModalContentCards,
   contentCards => (campaignId: string | undefined) =>
     getGenericAwarenessModalContentCard(contentCards, campaignId),
+);
+
+export const selectGenericAwarenessModalContentCardIdStatuses = createSelector(
+  selectGenericAwarenessModalStoredContentCards,
+  dismissedContentCardsSelector,
+  buildGenericAwarenessModalContentCardIdStatuses,
 );
 
 export default genericAwarenessModalSlice.reducer;

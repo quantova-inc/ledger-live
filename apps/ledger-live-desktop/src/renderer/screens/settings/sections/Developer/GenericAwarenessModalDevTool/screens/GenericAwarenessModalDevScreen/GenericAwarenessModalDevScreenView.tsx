@@ -8,6 +8,7 @@ import { DevFormCard } from "../../components/DevFormCard";
 import { DevLabeledInput } from "../../components/DevLabeledInput";
 import { DevLabeledSelect } from "../../components/DevLabeledSelect";
 import { DevSavedCardRow } from "../../components/DevSavedCardRow";
+import { DevStoreContentCardIdRow } from "../../components/DevStoreContentCardIdRow";
 import { DevSectionHeader } from "../../components/DevSectionHeader";
 import { DevSurfaceSection } from "../../components/DevSurfaceSection";
 import { COPY } from "../../utils/copy";
@@ -37,6 +38,8 @@ export function GenericAwarenessModalDevScreenView({
   campaignId,
   deeplink,
   savedCards,
+  storeContentCardIds,
+  hasGamDismissedIds,
   slideKeys,
   itemKeys,
   onBack,
@@ -55,6 +58,7 @@ export function GenericAwarenessModalDevScreenView({
   onLoadSamples,
   onRemoveSavedCard,
   onResetFormDefaults,
+  onClearGamDismissed,
 }: Readonly<Props>) {
   return (
     <Box grow shrink className="p-8 pb-16">
@@ -277,6 +281,31 @@ export function GenericAwarenessModalDevScreenView({
               {COPY.loadSamples}
             </Button>
           </DevButtonGroup>
+        </section>
+
+        <section className="flex flex-col gap-6">
+          <DevSectionHeader
+            title={COPY.sectionStoreContentCards}
+            action={
+              <Button
+                size="sm"
+                appearance="gray"
+                disabled={!hasGamDismissedIds}
+                onClick={onClearGamDismissed}
+              >
+                {COPY.clearGamDismissed}
+              </Button>
+            }
+          />
+          {storeContentCardIds.length === 0 ? (
+            <p className="body-2 leading-relaxed text-muted">{COPY.noStoreContentCards}</p>
+          ) : (
+            <ul className="flex flex-col gap-3">
+              {storeContentCardIds.map(entry => (
+                <DevStoreContentCardIdRow key={entry.id} entry={entry} />
+              ))}
+            </ul>
+          )}
         </section>
 
         <section className="flex flex-col gap-6">

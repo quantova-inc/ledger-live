@@ -5,7 +5,8 @@ import { syncDevCardsToRedux } from "~/renderer/screens/settings/sections/Develo
 import { getDevGenericAwarenessModalCards } from "~/renderer/screens/settings/sections/Developer/GenericAwarenessModalDevTool/utils/devCardsStore";
 
 /**
- * Re-applies persisted QA content cards to Redux after reload so app-start can open them.
+ * Re-applies persisted QA banner/deeplink cards to Redux after reload.
+ * APP_START dev cards are excluded so dismiss state survives relaunch; use the dev tool to re-add them.
  * Only runs in developer mode; no-op otherwise (avoids QA cards in production).
  */
 const useHydrateDevGenericAwarenessModalCards = (): void => {
@@ -20,7 +21,7 @@ const useHydrateDevGenericAwarenessModalCards = (): void => {
       return;
     }
 
-    dispatch(syncDevCardsToRedux());
+    dispatch(syncDevCardsToRedux({ excludeAppStart: true }));
   }, [developerMode, dispatch]);
 };
 
