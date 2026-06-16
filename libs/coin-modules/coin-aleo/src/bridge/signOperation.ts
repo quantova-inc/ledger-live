@@ -85,6 +85,7 @@ async function getTvks({
   // TVKs are only needed for transactions with nested calls.
   // In our case it can happen only when more than 1 record is used
   if (!isTxWithNestedCalls) {
+    console.log("skipping tvks, no nested calls (no records or less than 1 record)");
     return null;
   }
 
@@ -94,15 +95,30 @@ async function getTvks({
 
   streamingReporter.reportInitialStep();
 
-  if (isCancelled()) return null;
+  if (isCancelled()) {
+    console.log("operation cancelled, skipping root tvk fetch");
+    return null;
+  }
 
   const rootResult = await signer.getTvk(path);
   const rootTvk = Buffer.from(rootResult.tvk).toString("hex");
+  console.log("root tvk fetched - tvk", rootTvk);
   streamingReporter.reportStepCompleted();
 
   for (let transitionIndex = 1; transitionIndex < tvksToFetch; transitionIndex++) {
-    if (isCancelled()) return null;
+    if (isCancelled()) {
+      console.log("operation cancelled, skipping nested tvk fetch - index", transitionIndex);
+      return null;
+    }
+
     const nestedResult = await signer.getTvk(path, transitionIndex);
+    console.log(
+      "nested tvk fetched - index",
+      transitionIndex,
+      "tvk",
+      Buffer.from(nestedResult.tvk).toString("hex"),
+    );
+
     nestedTvks.push(Buffer.from(nestedResult.tvk).toString("hex"));
     streamingReporter.reportStepCompleted();
   }
