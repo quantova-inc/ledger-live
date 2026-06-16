@@ -33,7 +33,7 @@ jest.mock("@ledgerhq/live-common/flows/send/customFees/hooks/useStableGasOptions
 
 jest.mock("@ledgerhq/live-common/bridge/descriptor/send/features", () => ({
   sendFeatures: {
-    getAmountPlugins: jest.fn(() => []),
+    getAmountExtraFields: jest.fn(() => []),
   },
 }));
 

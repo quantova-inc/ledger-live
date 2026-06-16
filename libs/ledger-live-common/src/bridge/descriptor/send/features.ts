@@ -1,6 +1,7 @@
 import type { CryptoOrTokenCurrency } from "@ledgerhq/types-cryptoassets";
 import { getSendDescriptor } from "../registry";
 import type {
+  AmountExtraField,
   CoinControlConfig,
   CustomFeeConfig,
   FeeAssetsConfig,
@@ -45,8 +46,11 @@ export const sendFeatures = {
     const d = getSendDescriptor(currency);
     return d?.fees.presets?.shouldEstimateWithBridge?.(transaction) ?? false;
   },
-  getAmountPlugins: fromDescriptor(d => d.amount?.getPlugins?.(), [] as readonly string[]),
   getAmountEffects: fromDescriptor(d => d.amount?.effects, [] as readonly FlowEffect[]),
+  getAmountExtraFields: fromDescriptor(
+    d => d.amount?.extraFields,
+    [] as readonly AmountExtraField[],
+  ),
   getFeeCurrencyAccountId: (
     currency: CryptoOrTokenCurrency | undefined,
     transaction: unknown,
