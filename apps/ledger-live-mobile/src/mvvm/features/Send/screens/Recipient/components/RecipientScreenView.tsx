@@ -8,7 +8,7 @@ import { MemoControls } from "LLM/features/Send/components/Memo/MemoControls";
 import { useMemoViewModel } from "LLM/features/Send/components/Memo/hooks/useMemoViewModel";
 import { shouldShowMatchedAddress } from "@ledgerhq/live-common/flows/send/recipient/utils/shouldShowMatchedAddress";
 import { useSendFlowData } from "LLM/features/Send/context/SendFlowContext";
-import React, { useCallback } from "react";
+import React, { useCallback, useMemo } from "react";
 import { useRecipientScreenView } from "../hooks/useRecipientScreenView";
 import { AddressMatchedSection } from "./AddressMatchedSection";
 import { AddressValidationError } from "./AddressValidationError";
@@ -18,6 +18,8 @@ import { PasteFromClipboard } from "./PasteFromClipboard";
 import { RecentAddressBottomSheet } from "./RecentAddressBottomSheet";
 import { RecentAddressesSection } from "./RecentAddressesSection";
 import { ValidationBanner } from "./ValidationBanner";
+import { useAnalytics } from "~/analytics";
+import { getSendFlowTrackingProperties } from "@ledgerhq/ledger-wallet-framework/tracking/send";
 
 type RecipientScreenViewProps = Readonly<{
   account: AccountLike;
@@ -83,8 +85,18 @@ export const RecipientScreenView = ({
     hasMemoError: !!memoVm.memoError,
   });
 
+  const { track } = useAnalytics();
+  const trackingProperties = useMemo(() => {
+    return {
+      ...getSendFlowTrackingProperties(account, parentAccount),
+      button: "my accounts",
+      page: "step recipient",
+    };
+  }, [account, parentAccount]);
+
   const revealAddress = useCallback(
     (address: string, ensName?: string) => {
+      track("button_clicked", trackingProperties);
       if (uiConfig.hasMemo) {
         recipientSearch.setValue(address);
       } else {
@@ -92,6 +104,14 @@ export const RecipientScreenView = ({
       }
     },
     [uiConfig.hasMemo, recipientSearch, onAddressSelected],
+  );
+
+  const handleMatchedAddress = useCallback(
+    (address: string, ensName?: string) => {
+      track("button_clicked", trackingProperties);
+      handleAddressSelect(address, ensName);
+    },
+    [onAddressSelected],
   );
 
   const shouldShowErrorBanner =
@@ -146,7 +166,7 @@ export const RecipientScreenView = ({
             <AddressMatchedSection
               searchResult={result}
               searchValue={searchValue}
-              onSelect={handleAddressSelect}
+              onSelect={handleMatchedAddress}
               isSanctioned={showSanctionedBanner}
               isAddressComplete={isAddressComplete}
               hasBridgeError={showBridgeRecipientError}

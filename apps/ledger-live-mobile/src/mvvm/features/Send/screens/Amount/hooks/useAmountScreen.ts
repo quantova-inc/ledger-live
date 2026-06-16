@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import { useNavigation } from "@react-navigation/native";
 import { useSendFlowActions, useSendFlowData } from "../../../context/SendFlowContext";
 import type { Account, AccountLike } from "@ledgerhq/types-live";
@@ -9,6 +9,8 @@ import type {
 } from "@ledgerhq/live-common/flows/send/types";
 import { ScreenName } from "~/const";
 import type { SendFlowNavigationProp } from "../../../types";
+import { getSendFlowTrackingProperties } from "@ledgerhq/ledger-wallet-framework/tracking/send";
+import { useAnalytics } from "~/analytics";
 
 type AmountScreenViewModelBase = Readonly<{
   onReview: () => void;
@@ -44,7 +46,13 @@ export function useAmountScreen(): AmountScreenViewModel {
     close();
   }, [close]);
 
+  const { track } = useAnalytics();
+  const trackingProperties = useMemo(() => {
+    return getSendFlowTrackingProperties(account, parentAccount);
+  }, [account, parentAccount]);
+
   const onReview = useCallback(() => {
+    track("button_clicked", { ...trackingProperties, button: "review", page: "step amount" });
     navigation.navigate(ScreenName.SendFlowSignature);
   }, [navigation]);
 
