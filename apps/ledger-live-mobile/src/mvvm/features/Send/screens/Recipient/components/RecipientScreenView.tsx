@@ -103,7 +103,7 @@ export const RecipientScreenView = ({
         onAddressSelected(address, ensName);
       }
     },
-    [uiConfig.hasMemo, recipientSearch, onAddressSelected],
+    [uiConfig.hasMemo, recipientSearch, onAddressSelected, track, trackingProperties],
   );
 
   const handleMatchedAddress = useCallback(
@@ -111,7 +111,7 @@ export const RecipientScreenView = ({
       track("button_clicked", trackingProperties);
       handleAddressSelect(address, ensName);
     },
-    [onAddressSelected],
+    [track, trackingProperties, handleAddressSelect],
   );
 
   const shouldShowErrorBanner =

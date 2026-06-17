@@ -26,7 +26,7 @@ function PortfolioQuickActionsBar() {
 
   const trackingProperties = useMemo(() => {
     return getSendFlowTrackingProperties(null, null, isNewSendFlowEnabled);
-  }, []);
+  }, [isNewSendFlowEnabled]);
 
   const onPress = useCallback(
     (action: QuickAction, eventButton: string) => {
@@ -41,7 +41,7 @@ function PortfolioQuickActionsBar() {
         navigation.navigate<keyof BaseNavigatorStackParamList>(...action.route);
       }
     },
-    [navigation, router.name],
+    [navigation, router.name, SEND, trackingProperties],
   );
 
   const quickActionsData: QuickActionButtonProps[] = [

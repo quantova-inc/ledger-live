@@ -54,7 +54,7 @@ export function useAmountScreen(): AmountScreenViewModel {
   const onReview = useCallback(() => {
     track("button_clicked", { ...trackingProperties, button: "review", page: "step amount" });
     navigation.navigate(ScreenName.SendFlowSignature);
-  }, [navigation]);
+  }, [navigation, track, trackingProperties]);
 
   const onSelectCoinControl = useCallback(() => {
     navigation.navigate(ScreenName.SendFlowCoinControl);

@@ -63,7 +63,7 @@ export type ActionButtonEvent = ActionButtonEventProps & {
   buttonProps?: ButtonProps;
   disabled?: boolean;
   testId?: string;
-  additionalPropertiesByEventType?: { [key: string]: unknown };
+  additionalPropertiesByEventType?: Record<string, Record<string, unknown>>;
 };
 
 export type ActionButtonProps = {
