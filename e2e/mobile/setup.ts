@@ -22,22 +22,30 @@ beforeAll(
 afterAll(
   async () => {
     if (process.env.CI) {
+      setEnv("DISABLE_TRANSACTION_BROADCAST", broadcastOriginalValue);
+
       try {
-        // Workaround (QAA-1318): open modular drawer blocks the portfolio deeplink
-        await app.modularDrawer.tapDrawerCloseButton({ onlyIfVisible: true });
-        await app.portfolio.openViaDeeplink(5_000);
+        if (await IsIdPresent(app.common.walletApiWebview, 500)) {
+          // workaround: open modular drawer blocks the portfolio deeplink - background app first
+          await device.sendToHome();
+          await app.portfolio.openViaDeeplink(5_000);
+        }
         await device.terminateApp();
       } catch (e) {
         log.warn(`setup afterAll terminateApp failed: ${sanitizeError(e)}`);
       }
     }
 
-    setEnv("DISABLE_TRANSACTION_BROADCAST", broadcastOriginalValue);
-    closeBridge();
     try {
       await app.common.removeSpeculos();
     } catch (e) {
       log.warn(`setup afterAll removeSpeculos failed: ${sanitizeError(e)}`);
+    }
+
+    try {
+      closeBridge();
+    } catch (e) {
+      log.warn(`setup afterAll closeBridge failed: ${sanitizeError(e)}`);
     }
   },
   process.env.CI ? 60_000 : 30_000,
