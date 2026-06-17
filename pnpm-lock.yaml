@@ -25,38 +25,38 @@ catalogs:
       specifier: 2.0.4
       version: 2.0.4
     '@ledgerhq/device-management-kit':
-      specifier: 1.6.0
-      version: 1.6.0
+      specifier: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+      version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
     '@ledgerhq/device-signer-kit-aleo':
-      specifier: 0.4.0
-      version: 0.4.0
+      specifier: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+      version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
     '@ledgerhq/device-signer-kit-concordium':
-      specifier: 0.4.0
-      version: 0.4.0
+      specifier: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+      version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
     '@ledgerhq/device-signer-kit-cosmos':
-      specifier: 1.0.1
-      version: 1.0.1
+      specifier: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+      version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
     '@ledgerhq/device-signer-kit-ethereum':
-      specifier: 1.16.0
-      version: 1.16.0
+      specifier: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+      version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
     '@ledgerhq/device-signer-kit-hyperliquid':
-      specifier: 1.1.0
-      version: 1.1.0
+      specifier: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+      version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
     '@ledgerhq/device-signer-kit-solana':
-      specifier: 1.9.1
-      version: 1.9.1
+      specifier: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+      version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
     '@ledgerhq/device-transport-kit-react-native-ble':
-      specifier: 1.3.2
-      version: 1.3.2
+      specifier: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+      version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
     '@ledgerhq/device-transport-kit-react-native-hid':
-      specifier: 1.0.3
-      version: 1.0.3
+      specifier: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+      version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
     '@ledgerhq/device-transport-kit-speculos':
-      specifier: 1.2.1
-      version: 1.2.1
+      specifier: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+      version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
     '@ledgerhq/device-transport-kit-web-hid':
-      specifier: 1.2.3
-      version: 1.2.3
+      specifier: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+      version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
     '@ledgerhq/lumen-design-core':
       specifier: 0.1.16
       version: 0.1.16
@@ -73,8 +73,8 @@ catalogs:
       specifier: 0.1.16
       version: 0.1.16
     '@ledgerhq/speculos-device-controller':
-      specifier: 0.3.0
-      version: 0.3.0
+      specifier: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+      version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
     '@ledgerhq/zcash-utils':
       specifier: 0.3.1
       version: 0.3.1
@@ -488,7 +488,7 @@ overrides:
   remove-flow-types-loader>loader-utils: '*'
   '@ledgerhq/devices': workspace:*
   '@ledgerhq/hw-transport': workspace:*
-  '@ledgerhq/context-module': 2.1.0
+  '@ledgerhq/context-module': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
   tslib: 2.6.2
   '@ethersproject/providers>ws': 7.5.10
   elliptic: 6.6.1
@@ -1636,8 +1636,8 @@ importers:
         specifier: workspace:^
         version: link:../../libs/coin-modules/coin-stacks
       '@ledgerhq/context-module':
-        specifier: 2.1.0
-        version: 2.1.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+        specifier: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
       '@ledgerhq/crypto-icons':
         specifier: 'catalog:'
         version: 2.0.4(@ledgerhq/lumen-design-core@0.1.16)(@ledgerhq/lumen-ui-rnative@0.1.39(ceaf05d6712be870d78aa56eadc54145))(react-native@0.79.7(patch_hash=4744872a4d5177ec833786050853390422679378b06f4cf3a90ad6e27b560053)(@babel/core@7.28.5)(@react-native-community/cli@18.0.1(typescript@6.0.2))(@types/react@19.0.14)(react@19.0.0))(react@19.0.0)
@@ -1649,13 +1649,13 @@ importers:
         version: link:../../libs/device-intent
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 1.6.0(rxjs@7.8.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@ledgerhq/device-signer-kit-ethereum':
         specifier: 'catalog:'
-        version: 1.16.0(@ledgerhq/context-module@2.1.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2)))(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/context-module@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)))(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
       '@ledgerhq/device-transport-kit-react-native-hid':
         specifier: 'catalog:'
-        version: 1.0.3(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))(react-native@0.79.7(patch_hash=4744872a4d5177ec833786050853390422679378b06f4cf3a90ad6e27b560053)(@babel/core@7.28.5)(@react-native-community/cli@18.0.1(typescript@6.0.2))(@types/react@19.0.14)(react@19.0.0))(rxjs@7.8.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))(react-native@0.79.7(patch_hash=4744872a4d5177ec833786050853390422679378b06f4cf3a90ad6e27b560053)(@babel/core@7.28.5)(@react-native-community/cli@18.0.1(typescript@6.0.2))(@types/react@19.0.14)(react@19.0.0))(rxjs@7.8.2)
       '@ledgerhq/devices':
         specifier: workspace:*
         version: link:../../libs/ledgerjs/packages/devices
@@ -2367,7 +2367,7 @@ importers:
         version: link:../../libs/ledgerjs/packages/cryptoassets
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 1.6.0(rxjs@7.8.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@ledgerhq/errors':
         specifier: workspace:^
         version: link:../../libs/ledgerjs/packages/errors
@@ -7321,7 +7321,7 @@ importers:
         version: link:../client-ids
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 1.6.0(rxjs@7.8.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@ledgerhq/types-devices':
         specifier: workspace:^
         version: link:../ledgerjs/packages/types-devices
@@ -7912,7 +7912,7 @@ importers:
         version: link:../device-intent
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 1.6.0(rxjs@7.8.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@ledgerhq/devices':
         specifier: workspace:*
         version: link:../ledgerjs/packages/devices
@@ -8050,7 +8050,7 @@ importers:
         version: link:../ledgerjs/packages/logs
       '@ledgerhq/speculos-device-controller':
         specifier: 'catalog:'
-        version: 0.3.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
       '@ledgerhq/speculos-transport':
         specifier: workspace:^
         version: link:../speculos-transport
@@ -9221,7 +9221,7 @@ importers:
     dependencies:
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 1.6.0
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
       '@ledgerhq/errors':
         specifier: workspace:^
         version: link:../errors
@@ -11008,10 +11008,10 @@ importers:
     dependencies:
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 1.6.0(rxjs@7.8.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@ledgerhq/device-transport-kit-web-hid':
         specifier: 'catalog:'
-        version: 1.2.3(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))(rxjs@7.8.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))(rxjs@7.8.2)
       '@ledgerhq/hw-transport':
         specifier: workspace:*
         version: link:../ledgerjs/packages/hw-transport
@@ -11075,10 +11075,10 @@ importers:
     dependencies:
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 1.6.0(rxjs@7.8.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@ledgerhq/device-transport-kit-react-native-ble':
         specifier: 'catalog:'
-        version: 1.3.2(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))(react-native-ble-plx@3.4.0(react-native@0.79.7(patch_hash=4744872a4d5177ec833786050853390422679378b06f4cf3a90ad6e27b560053)(@react-native-community/cli@15.1.0(typescript@6.0.2))(react@19.0.0))(react@19.0.0))(react-native@0.79.7(patch_hash=4744872a4d5177ec833786050853390422679378b06f4cf3a90ad6e27b560053)(@react-native-community/cli@15.1.0(typescript@6.0.2))(react@19.0.0))(rxjs@7.8.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))(react-native-ble-plx@3.4.0(react-native@0.79.7(patch_hash=4744872a4d5177ec833786050853390422679378b06f4cf3a90ad6e27b560053)(@react-native-community/cli@15.1.0(typescript@6.0.2))(react@19.0.0))(react@19.0.0))(react-native@0.79.7(patch_hash=4744872a4d5177ec833786050853390422679378b06f4cf3a90ad6e27b560053)(@react-native-community/cli@15.1.0(typescript@6.0.2))(react@19.0.0))(rxjs@7.8.2)
       '@ledgerhq/devices':
         specifier: workspace:*
         version: link:../ledgerjs/packages/devices
@@ -11109,7 +11109,7 @@ importers:
     devDependencies:
       '@ledgerhq/device-transport-kit-react-native-hid':
         specifier: 'catalog:'
-        version: 1.0.3(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))(react-native@0.79.7(patch_hash=4744872a4d5177ec833786050853390422679378b06f4cf3a90ad6e27b560053)(@react-native-community/cli@15.1.0(typescript@6.0.2))(react@19.0.0))(rxjs@7.8.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))(react-native@0.79.7(patch_hash=4744872a4d5177ec833786050853390422679378b06f4cf3a90ad6e27b560053)(@react-native-community/cli@15.1.0(typescript@6.0.2))(react@19.0.0))(rxjs@7.8.2)
       '@swc/core':
         specifier: 'catalog:'
         version: 1.15.11
@@ -11159,8 +11159,8 @@ importers:
   libs/live-dmk-shared:
     dependencies:
       '@ledgerhq/context-module':
-        specifier: 2.1.0
-        version: 2.1.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+        specifier: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
       '@ledgerhq/hw-transport':
         specifier: workspace:*
         version: link:../ledgerjs/packages/hw-transport
@@ -11188,7 +11188,7 @@ importers:
     devDependencies:
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 1.6.0(rxjs@7.8.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@swc/core':
         specifier: 'catalog:'
         version: 1.15.11
@@ -11233,10 +11233,10 @@ importers:
     dependencies:
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 1.6.0(rxjs@7.8.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@ledgerhq/device-transport-kit-speculos':
         specifier: 'catalog:'
-        version: 1.2.1(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))(rxjs@7.8.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))(rxjs@7.8.2)
       '@ledgerhq/hw-transport':
         specifier: workspace:*
         version: link:../ledgerjs/packages/hw-transport
@@ -11248,7 +11248,7 @@ importers:
         version: link:../ledgerjs/packages/logs
       '@ledgerhq/speculos-device-controller':
         specifier: 'catalog:'
-        version: 0.3.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
     devDependencies:
       '@swc/core':
         specifier: 'catalog:'
@@ -11369,14 +11369,14 @@ importers:
         specifier: workspace:^
         version: link:../coin-modules/coin-aleo
       '@ledgerhq/context-module':
-        specifier: 2.1.0
-        version: 2.1.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+        specifier: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 1.6.0(rxjs@7.8.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@ledgerhq/device-signer-kit-aleo':
         specifier: 'catalog:'
-        version: 0.4.0(@ledgerhq/context-module@2.1.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2)))(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/context-module@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)))(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
       '@ledgerhq/errors':
         specifier: workspace:^
         version: link:../ledgerjs/packages/errors
@@ -11513,14 +11513,14 @@ importers:
         specifier: workspace:^
         version: link:../concordium-core
       '@ledgerhq/context-module':
-        specifier: 2.1.0
-        version: 2.1.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+        specifier: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 1.6.0(rxjs@7.8.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@ledgerhq/device-signer-kit-concordium':
         specifier: 'catalog:'
-        version: 0.4.0(@ledgerhq/context-module@2.1.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2)))(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/context-module@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)))(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
       '@ledgerhq/errors':
         specifier: workspace:^
         version: link:../ledgerjs/packages/errors
@@ -11557,10 +11557,10 @@ importers:
         version: link:../coin-modules/coin-cosmos
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 1.6.0(rxjs@7.8.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@ledgerhq/device-signer-kit-cosmos':
         specifier: 'catalog:'
-        version: 1.0.1(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
       '@ledgerhq/errors':
         specifier: workspace:^
         version: link:../ledgerjs/packages/errors
@@ -11614,14 +11614,14 @@ importers:
         specifier: workspace:^
         version: link:../coin-modules/coin-evm
       '@ledgerhq/context-module':
-        specifier: 2.1.0
-        version: 2.1.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+        specifier: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 1.6.0(rxjs@7.8.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@ledgerhq/device-signer-kit-ethereum':
         specifier: 'catalog:'
-        version: 1.16.0(@ledgerhq/context-module@2.1.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2)))(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/context-module@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)))(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
       '@ledgerhq/errors':
         specifier: workspace:^
         version: link:../ledgerjs/packages/errors
@@ -11667,10 +11667,10 @@ importers:
     dependencies:
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 1.6.0(rxjs@7.8.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@ledgerhq/device-signer-kit-hyperliquid':
         specifier: 'catalog:'
-        version: 1.1.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
       '@ledgerhq/devices':
         specifier: workspace:*
         version: link:../ledgerjs/packages/devices
@@ -11716,10 +11716,10 @@ importers:
         version: link:../coin-modules/coin-solana
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 1.6.0(rxjs@7.8.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@ledgerhq/device-signer-kit-solana':
         specifier: 'catalog:'
-        version: 1.9.1(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))(typescript@6.0.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))(typescript@6.0.2)
       '@ledgerhq/devices':
         specifier: workspace:*
         version: link:../ledgerjs/packages/devices
@@ -11789,10 +11789,10 @@ importers:
     dependencies:
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 1.6.0(rxjs@7.8.2)
+        version: 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@ledgerhq/device-signer-kit-zcash':
         specifier: 0.2.0
-        version: 0.2.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+        version: 0.2.0(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
       rxjs:
         specifier: 'catalog:'
         version: 7.8.2
@@ -17366,10 +17366,10 @@ packages:
       '@ledgerhq/live-network': ^2.4.0
       '@ledgerhq/logs': ^6.17.0
 
-  '@ledgerhq/context-module@2.1.0':
-    resolution: {integrity: sha512-t5mIA6DcxGafYF1xEHwAj6RyxvmTY5ZfnC/qxVf3PEF65+3J11qcw5Xs3pYWz49mSXQxjTiGKWs0JINiZagGWA==}
+  '@ledgerhq/context-module@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425':
+    resolution: {integrity: sha512-Uwua4EOT8S247GT9hacxjztYopXMagkCB6hN/cmm1NRXhQtkEso/04iPpIoiJef0/xWiX2/mnLLPxCnuTHUnBQ==}
     peerDependencies:
-      '@ledgerhq/device-management-kit': ^1.5.1
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
 
   '@ledgerhq/crypto-icons@2.0.4':
     resolution: {integrity: sha512-PbUs85RtyGaq4R/KBcscHxbeSb7s6E69JbISJkBH9q7V7pmKtsABu31Yaq7UmOodiulidQKrYo7lKcZ7UxXO9w==}
@@ -17392,74 +17392,74 @@ packages:
       react-native:
         optional: true
 
-  '@ledgerhq/device-management-kit@1.6.0':
-    resolution: {integrity: sha512-WVWALWxEALhBkRetk46bFpnfQjhY1wspORCjB9SxBLvNg0C4lf9cHf/EzFRTdz2UnYMQsWTjaeZLvtA7furQHQ==}
+  '@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425':
+    resolution: {integrity: sha512-GjN5tXUi6R+8oMnpi2SY+2vVWMngDtEstdddcIRociXp9SwCxYXub4AmnbvkHg8b9R15y1eFfqD/vBcitaATpQ==}
     peerDependencies:
       rxjs: 7.8.2
 
-  '@ledgerhq/device-signer-kit-aleo@0.4.0':
-    resolution: {integrity: sha512-GeWvln9TY/EAVxnxmMTPITxOstZLD5tiwupFih2avIayoeYa3Q8Gh8gkW77wd/Sd9oQLmwLQByHdcwRmMcSLrQ==}
+  '@ledgerhq/device-signer-kit-aleo@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425':
+    resolution: {integrity: sha512-ps66VUTnNIy9t360bd6IjBQ10qV9ka0ayt1VhXpPo+lljkQVNR+yTajhjQviOJFg0Xxoy0X12E5lHsK4n8WJ4w==}
     peerDependencies:
-      '@ledgerhq/context-module': 2.1.0
-      '@ledgerhq/device-management-kit': ^1.6.0
+      '@ledgerhq/context-module': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
 
-  '@ledgerhq/device-signer-kit-concordium@0.4.0':
-    resolution: {integrity: sha512-jqVp8232dkI34ZVbsQOcGpjK9J+g8BzGD9+/0Ezy7nGtMUfX8c6AhEmn79kj3w96kJ0z1YkakaClCHxicFWtKQ==}
+  '@ledgerhq/device-signer-kit-concordium@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425':
+    resolution: {integrity: sha512-2ooegw4tBOdulP5QYeuhTs/9RczNQOTU+3a4r00JmELBezCKSEJ4mGT2GVHlZlJZ6w9stOREoYwgG3eDgpTcqA==}
     peerDependencies:
-      '@ledgerhq/context-module': 2.1.0
-      '@ledgerhq/device-management-kit': ^1.5.0
+      '@ledgerhq/context-module': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
 
-  '@ledgerhq/device-signer-kit-cosmos@1.0.1':
-    resolution: {integrity: sha512-822hk0ef7/ELTTi+mIPO+hX5MHLiZ6M8oMWz1eQOfoemcGiVxtiqLsodDKJ60GVmOVP6X6eoqihdrAomS6EvZQ==}
+  '@ledgerhq/device-signer-kit-cosmos@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425':
+    resolution: {integrity: sha512-Y3V6s4u6TNfjWMtCELLADxbhaueVP2Zgso0QMks+XAuLxc5a6nVD25CYpUm/sHcLVGlAzEh3xL6RIvWx6PbgAQ==}
     peerDependencies:
-      '@ledgerhq/device-management-kit': ^1.5.1
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
 
-  '@ledgerhq/device-signer-kit-ethereum@1.16.0':
-    resolution: {integrity: sha512-lRXCAHlNcZObazX4sQrD2fiVssolzJYjcyzH+9b2AKnV1bfxN5JCY4coIge/L+23LjDVhqibVK6jg8ioUJ4znQ==}
+  '@ledgerhq/device-signer-kit-ethereum@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425':
+    resolution: {integrity: sha512-4pv16CGFhconPAWwUbT3AAWg2/olmxDZzGobxVpUYYHvrAp3z4EIyIYMmPP6CUCptcuV1xtNRQAOBqWVcEdjZw==}
     peerDependencies:
-      '@ledgerhq/context-module': 2.1.0
-      '@ledgerhq/device-management-kit': ^1.5.0
+      '@ledgerhq/context-module': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
 
-  '@ledgerhq/device-signer-kit-hyperliquid@1.1.0':
-    resolution: {integrity: sha512-e1dlDG6SYnfVFNZnNts9SYWyXBw243tFV0GQeFlfvKBc9Z3+jY9wboLecYmgZtgZlLDIBpisehLkACL0+ug4Xg==}
+  '@ledgerhq/device-signer-kit-hyperliquid@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425':
+    resolution: {integrity: sha512-d6g5u4CxZKHLH0QViTNMpevsvnt27AMUJDbLTzTDZevjQrP96RvIgX0Lgk1NG0qG7T1EL0DP2EEizOQWX02ssw==}
     peerDependencies:
-      '@ledgerhq/device-management-kit': ^1.5.0
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
 
-  '@ledgerhq/device-signer-kit-solana@1.9.1':
-    resolution: {integrity: sha512-/30PBWzwo52aOHbtsOaAiqY4c3sm1EECBFGMKris5ddPydOq41HxBKqNKJVq9tOuOIIP5huvr2iBwOy2//isUw==}
+  '@ledgerhq/device-signer-kit-solana@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425':
+    resolution: {integrity: sha512-LLbo/npkHh4PwRfJzq/fhaglwXtKYQbZyD/8YlbKw/rTXVA/znuh/aMn34aJAhaYJAeMl6jAHSlUeEjFEhKTww==}
     peerDependencies:
-      '@ledgerhq/device-management-kit': ^1.5.1
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
 
   '@ledgerhq/device-signer-kit-zcash@0.2.0':
     resolution: {integrity: sha512-VE+wb64WXBkvVwMF7SwzAU1UQwlJ1Hb/dNJeuLSlpTWmsY9x0WZnQKTH5U/CLvnfoLXadl21tdthSQb0XlCDPA==}
     peerDependencies:
       '@ledgerhq/device-management-kit': ^1.4.1
 
-  '@ledgerhq/device-transport-kit-react-native-ble@1.3.2':
-    resolution: {integrity: sha512-NX/Ml23AR/8iQ5pUPQqum3qjQpValxNhZSbp+Zm/lSl8W0HETLMFK03w/4lj2nfPjiwBy3U+uPhzYNDzdROYQg==}
+  '@ledgerhq/device-transport-kit-react-native-ble@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425':
+    resolution: {integrity: sha512-gs+DjNt9B8fyGpgxiP1rcMGROmNBZCYioMi109zVITO0vwTDdCePIzQ3A4U7/BwaORctguLzHzjZ/dWX6TuW7Q==}
     peerDependencies:
-      '@ledgerhq/device-management-kit': ^1.0.0
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
       react-native: '>0.74.1'
       react-native-ble-plx: 3.4.0
       rxjs: 7.8.2
 
-  '@ledgerhq/device-transport-kit-react-native-hid@1.0.3':
-    resolution: {integrity: sha512-GNkJf7vLQ3PsnsZ9vHaTI3osjDlnf+7NoBJj5ZusHDfsz4B9s0ajRv+OYbz9NIhd2B7OE2DAYAuYwnnImkbDUw==}
+  '@ledgerhq/device-transport-kit-react-native-hid@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425':
+    resolution: {integrity: sha512-8g5jFmLQWxJlypFBLaz3lMAQC27dsFSuSoCi7pr23P/6aiF48mR5S5KtwhkA/tMHozBUmbyaCLDTUEZGX2fFfQ==}
     peerDependencies:
-      '@ledgerhq/device-management-kit': ^1.0.0
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
       react-native: '>0.74.1'
       rxjs: 7.8.2
 
-  '@ledgerhq/device-transport-kit-speculos@1.2.1':
-    resolution: {integrity: sha512-lowqaGWtum+KrLgayz5Fu35Ep0AgtBMKo9FJoQ82ilNGli/PxSa4RqLLeWh/+L3CQtpyW8/89pBqSURQyldaYw==}
+  '@ledgerhq/device-transport-kit-speculos@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425':
+    resolution: {integrity: sha512-DclJ4gDQvSQlka2090Aj07NrRC/zl5qMWlY93u9HGg8FBJ0enaRoEg0WA4C/T/dqJF/6CPPHa5u9wzEOlNLEpQ==}
     peerDependencies:
-      '@ledgerhq/device-management-kit': ^1.5.1
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
       rxjs: 7.8.2
 
-  '@ledgerhq/device-transport-kit-web-hid@1.2.3':
-    resolution: {integrity: sha512-p0v0K4otRT/jVC1ysLiXWJ6Nrzw1/5IxGxHaNUrbdiX+ndpjTFQsELkqDyDMKCHaP22sGSXqrQFVFW5Z2DNRVw==}
+  '@ledgerhq/device-transport-kit-web-hid@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425':
+    resolution: {integrity: sha512-AApGFsrC6DuVCFiA0jRXdZOS+JwbDll5o1Ev69HwlQ/BIBcpmXWxDvBTPN72zEkz+2d4jdiiIEKgy9YH7bn7wQ==}
     peerDependencies:
-      '@ledgerhq/device-management-kit': ^1.0.0
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
       rxjs: 7.8.2
 
   '@ledgerhq/errors@5.50.0':
@@ -17583,6 +17583,11 @@ packages:
     peerDependencies:
       react: 19.0.0
 
+  '@ledgerhq/signer-utils@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425':
+    resolution: {integrity: sha512-zqSV37DKxicCFI8RKxcPjfX+YSlC/RLHl3ROVNvcW6TvzFriMNVjLN5gJZRh9WsCGUPLOYc/YSF5oL012QTbZg==}
+    peerDependencies:
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
+
   '@ledgerhq/signer-utils@1.1.3':
     resolution: {integrity: sha512-3Y1ove1TyMVuCTKxM1eB9QMXpmrnYVjRc0fEPr5F+I6YJ0DX/yRc+t38ZFJw6m/IkVl8NN1TtmDyaFWJb+xXnQ==}
     peerDependencies:
@@ -17593,10 +17598,10 @@ packages:
     peerDependencies:
       '@ledgerhq/device-management-kit': ^1.2.0
 
-  '@ledgerhq/speculos-device-controller@0.3.0':
-    resolution: {integrity: sha512-FCOGVs28pTxYEom+Yr8skQ1QUyj1+sC0YDvE+Xk+DfXQx8FMRI1l41x+XT8ZGPNUh8kRTd0hsZc2lqVpxD6a8w==}
+  '@ledgerhq/speculos-device-controller@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425':
+    resolution: {integrity: sha512-OGWj/u8nfD2yxNzgp3AjypJNXDgVlKp0/D7RE4Fw+OS48HXGYMoKTnaSoj9omfKnoVzVqeJSvRQuuvear5bu5w==}
     peerDependencies:
-      '@ledgerhq/device-management-kit': ^1.5.1
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425
 
   '@ledgerhq/wallet-api-client-react@1.4.25':
     resolution: {integrity: sha512-S+M+CpNOpOF89CVmxMTJUrao4DW7EJgmwLzQ8xmOJEPMj9hLb+Slei4Vd452+ZNSW1rwJ2ZExvbIqawwoJVR5g==}
@@ -45627,9 +45632,9 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@ledgerhq/context-module@2.1.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))':
+  '@ledgerhq/context-module@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))':
     dependencies:
-      '@ledgerhq/device-management-kit': 1.6.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       bs58: 6.0.0
       crypto-js: 4.2.0
       ethers: 6.15.0
@@ -45665,7 +45670,7 @@ snapshots:
       react-dom: 19.0.0(react@19.0.0)
       react-native: 0.79.7(patch_hash=4744872a4d5177ec833786050853390422679378b06f4cf3a90ad6e27b560053)(@babel/core@7.28.5)(@react-native-community/cli@15.1.0(typescript@6.0.2))(@types/react@19.0.14)(metro-transform-worker@0.81.5)(metro@0.81.5)(react@19.0.0)
 
-  '@ledgerhq/device-management-kit@1.6.0':
+  '@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425':
     dependencies:
       '@noble/hashes': 1.8.0
       '@sentry/minimal': 6.19.7
@@ -45674,7 +45679,6 @@ snapshots:
       purify-ts: 2.1.0
       reflect-metadata: 0.2.2
       semver: 7.7.2
-      url: 0.11.4
       uuid: 11.0.3
       ws: 8.21.0
       xstate: 5.19.2
@@ -45682,7 +45686,7 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2)':
+  '@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)':
     dependencies:
       '@noble/hashes': 1.8.0
       '@sentry/minimal': 6.19.7
@@ -45692,7 +45696,6 @@ snapshots:
       reflect-metadata: 0.2.2
       rxjs: 7.8.2
       semver: 7.7.2
-      url: 0.11.4
       uuid: 11.0.3
       ws: 8.21.0
       xstate: 5.19.2
@@ -45700,40 +45703,40 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@ledgerhq/device-signer-kit-aleo@0.4.0(@ledgerhq/context-module@2.1.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2)))(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))':
+  '@ledgerhq/device-signer-kit-aleo@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/context-module@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)))(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))':
     dependencies:
-      '@ledgerhq/context-module': 2.1.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
-      '@ledgerhq/device-management-kit': 1.6.0(rxjs@7.8.2)
-      '@ledgerhq/signer-utils': 1.1.3(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+      '@ledgerhq/context-module': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
+      '@ledgerhq/signer-utils': 1.1.3(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
       inversify: 7.5.1(reflect-metadata@0.2.2)
       purify-ts: 2.1.0
       reflect-metadata: 0.2.2
       xstate: 5.19.2
 
-  '@ledgerhq/device-signer-kit-concordium@0.4.0(@ledgerhq/context-module@2.1.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2)))(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))':
+  '@ledgerhq/device-signer-kit-concordium@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/context-module@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)))(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))':
     dependencies:
-      '@ledgerhq/context-module': 2.1.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
-      '@ledgerhq/device-management-kit': 1.6.0(rxjs@7.8.2)
-      '@ledgerhq/signer-utils': 1.2.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+      '@ledgerhq/context-module': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
+      '@ledgerhq/signer-utils': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
       inversify: 7.5.1(reflect-metadata@0.2.2)
       purify-ts: 2.1.0
       reflect-metadata: 0.2.2
       xstate: 5.19.2
 
-  '@ledgerhq/device-signer-kit-cosmos@1.0.1(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))':
+  '@ledgerhq/device-signer-kit-cosmos@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))':
     dependencies:
-      '@ledgerhq/device-management-kit': 1.6.0(rxjs@7.8.2)
-      '@ledgerhq/signer-utils': 1.2.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
+      '@ledgerhq/signer-utils': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
       inversify: 7.5.1(reflect-metadata@0.2.2)
       purify-ts: 2.1.0
       reflect-metadata: 0.2.2
       xstate: 5.19.2
 
-  '@ledgerhq/device-signer-kit-ethereum@1.16.0(@ledgerhq/context-module@2.1.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2)))(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))':
+  '@ledgerhq/device-signer-kit-ethereum@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/context-module@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)))(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))':
     dependencies:
-      '@ledgerhq/context-module': 2.1.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
-      '@ledgerhq/device-management-kit': 1.6.0(rxjs@7.8.2)
-      '@ledgerhq/signer-utils': 1.2.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+      '@ledgerhq/context-module': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
+      '@ledgerhq/signer-utils': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
       ethers: 6.15.0
       inversify: 7.5.1(reflect-metadata@0.2.2)
       purify-ts: 2.1.0
@@ -45744,11 +45747,11 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@ledgerhq/device-signer-kit-hyperliquid@1.1.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))':
+  '@ledgerhq/device-signer-kit-hyperliquid@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))':
     dependencies:
-      '@ledgerhq/context-module': 2.1.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
-      '@ledgerhq/device-management-kit': 1.6.0(rxjs@7.8.2)
-      '@ledgerhq/signer-utils': 1.2.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+      '@ledgerhq/context-module': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
+      '@ledgerhq/signer-utils': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
       inversify: 7.5.1(reflect-metadata@0.2.2)
       purify-ts: 2.1.0
       reflect-metadata: 0.2.2
@@ -45757,11 +45760,11 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@ledgerhq/device-signer-kit-solana@1.9.1(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))(typescript@6.0.2)':
+  '@ledgerhq/device-signer-kit-solana@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))(typescript@6.0.2)':
     dependencies:
-      '@ledgerhq/context-module': 2.1.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
-      '@ledgerhq/device-management-kit': 1.6.0(rxjs@7.8.2)
-      '@ledgerhq/signer-utils': 1.2.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+      '@ledgerhq/context-module': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
+      '@ledgerhq/signer-utils': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
       '@solana/spl-token': 0.4.14(@solana/web3.js@1.98.4(typescript@6.0.2))(typescript@6.0.2)
       '@solana/web3.js': 1.98.4(typescript@6.0.2)
       bs58: 6.0.0
@@ -45778,18 +45781,18 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@ledgerhq/device-signer-kit-zcash@0.2.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))':
+  '@ledgerhq/device-signer-kit-zcash@0.2.0(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))':
     dependencies:
-      '@ledgerhq/device-management-kit': 1.6.0(rxjs@7.8.2)
-      '@ledgerhq/signer-utils': 1.2.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
+      '@ledgerhq/signer-utils': 1.2.0(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))
       inversify: 7.5.1(reflect-metadata@0.2.2)
       purify-ts: 2.1.0
       reflect-metadata: 0.2.2
       xstate: 5.19.2
 
-  '@ledgerhq/device-transport-kit-react-native-ble@1.3.2(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))(react-native-ble-plx@3.4.0(react-native@0.79.7(patch_hash=4744872a4d5177ec833786050853390422679378b06f4cf3a90ad6e27b560053)(@react-native-community/cli@15.1.0(typescript@6.0.2))(react@19.0.0))(react@19.0.0))(react-native@0.79.7(patch_hash=4744872a4d5177ec833786050853390422679378b06f4cf3a90ad6e27b560053)(@react-native-community/cli@15.1.0(typescript@6.0.2))(react@19.0.0))(rxjs@7.8.2)':
+  '@ledgerhq/device-transport-kit-react-native-ble@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))(react-native-ble-plx@3.4.0(react-native@0.79.7(patch_hash=4744872a4d5177ec833786050853390422679378b06f4cf3a90ad6e27b560053)(@react-native-community/cli@15.1.0(typescript@6.0.2))(react@19.0.0))(react@19.0.0))(react-native@0.79.7(patch_hash=4744872a4d5177ec833786050853390422679378b06f4cf3a90ad6e27b560053)(@react-native-community/cli@15.1.0(typescript@6.0.2))(react@19.0.0))(rxjs@7.8.2)':
     dependencies:
-      '@ledgerhq/device-management-kit': 1.6.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@sentry/minimal': 6.19.7
       js-base64: 3.7.8
       purify-ts: 2.1.0
@@ -45798,34 +45801,34 @@ snapshots:
       rxjs: 7.8.2
       uuid: 11.0.3
 
-  '@ledgerhq/device-transport-kit-react-native-hid@1.0.3(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))(react-native@0.79.7(patch_hash=4744872a4d5177ec833786050853390422679378b06f4cf3a90ad6e27b560053)(@babel/core@7.28.5)(@react-native-community/cli@18.0.1(typescript@6.0.2))(@types/react@19.0.14)(react@19.0.0))(rxjs@7.8.2)':
+  '@ledgerhq/device-transport-kit-react-native-hid@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))(react-native@0.79.7(patch_hash=4744872a4d5177ec833786050853390422679378b06f4cf3a90ad6e27b560053)(@babel/core@7.28.5)(@react-native-community/cli@18.0.1(typescript@6.0.2))(@types/react@19.0.14)(react@19.0.0))(rxjs@7.8.2)':
     dependencies:
-      '@ledgerhq/device-management-kit': 1.6.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@sentry/minimal': 6.19.7
       purify-ts: 2.1.0
       react-native: 0.79.7(patch_hash=4744872a4d5177ec833786050853390422679378b06f4cf3a90ad6e27b560053)(@babel/core@7.28.5)(@react-native-community/cli@18.0.1(typescript@6.0.2))(@types/react@19.0.14)(react@19.0.0)
       rxjs: 7.8.2
       uuid: 11.0.3
 
-  '@ledgerhq/device-transport-kit-react-native-hid@1.0.3(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))(react-native@0.79.7(patch_hash=4744872a4d5177ec833786050853390422679378b06f4cf3a90ad6e27b560053)(@react-native-community/cli@15.1.0(typescript@6.0.2))(react@19.0.0))(rxjs@7.8.2)':
+  '@ledgerhq/device-transport-kit-react-native-hid@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))(react-native@0.79.7(patch_hash=4744872a4d5177ec833786050853390422679378b06f4cf3a90ad6e27b560053)(@react-native-community/cli@15.1.0(typescript@6.0.2))(react@19.0.0))(rxjs@7.8.2)':
     dependencies:
-      '@ledgerhq/device-management-kit': 1.6.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@sentry/minimal': 6.19.7
       purify-ts: 2.1.0
       react-native: 0.79.7(patch_hash=4744872a4d5177ec833786050853390422679378b06f4cf3a90ad6e27b560053)(@react-native-community/cli@15.1.0(typescript@6.0.2))(react@19.0.0)
       rxjs: 7.8.2
       uuid: 11.0.3
 
-  '@ledgerhq/device-transport-kit-speculos@1.2.1(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))(rxjs@7.8.2)':
+  '@ledgerhq/device-transport-kit-speculos@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))(rxjs@7.8.2)':
     dependencies:
-      '@ledgerhq/device-management-kit': 1.6.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@sentry/minimal': 6.19.7
       purify-ts: 2.1.0
       rxjs: 7.8.2
 
-  '@ledgerhq/device-transport-kit-web-hid@1.2.3(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))(rxjs@7.8.2)':
+  '@ledgerhq/device-transport-kit-web-hid@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))(rxjs@7.8.2)':
     dependencies:
-      '@ledgerhq/device-management-kit': 1.6.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@sentry/minimal': 6.19.7
       purify-ts: 2.1.0
       rxjs: 7.8.2
@@ -46078,19 +46081,24 @@ snapshots:
       react: 19.0.0
       tailwind-merge: 2.6.0
 
-  '@ledgerhq/signer-utils@1.1.3(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))':
+  '@ledgerhq/signer-utils@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))':
     dependencies:
-      '@ledgerhq/device-management-kit': 1.6.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       semver: 7.7.2
 
-  '@ledgerhq/signer-utils@1.2.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))':
+  '@ledgerhq/signer-utils@1.1.3(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))':
     dependencies:
-      '@ledgerhq/device-management-kit': 1.6.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       semver: 7.7.2
 
-  '@ledgerhq/speculos-device-controller@0.3.0(@ledgerhq/device-management-kit@1.6.0(rxjs@7.8.2))':
+  '@ledgerhq/signer-utils@1.2.0(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))':
     dependencies:
-      '@ledgerhq/device-management-kit': 1.6.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
+      semver: 7.7.2
+
+  '@ledgerhq/speculos-device-controller@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(@ledgerhq/device-management-kit@0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2))':
+    dependencies:
+      '@ledgerhq/device-management-kit': 0.0.0-fix-live-32728-restore-non-onboarded-status-20260617100425(rxjs@7.8.2)
       '@sentry/minimal': 6.19.7
 
   '@ledgerhq/wallet-api-client-react@1.4.25(@ton/crypto@3.3.0)(react@19.0.0)':
