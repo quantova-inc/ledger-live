@@ -595,6 +595,7 @@ export function mapTransactionIntentToSdkIntent(
           to,
           record: records[0],
           program_id: txIntent.data.programId,
+          ...(txIntent.data.merkleProof && { merkle_proof: txIntent.data.merkleProof }),
         };
       }
 
@@ -604,6 +605,7 @@ export function mapTransactionIntentToSdkIntent(
         to,
         records,
         program_id: txIntent.data.programId,
+        ...(txIntent.data.merkleProof && { merkle_proof: txIntent.data.merkleProof }),
       };
     }
     case TRANSACTION_TYPE.CONVERT_TOKEN_PRIVATE_TO_PUBLIC: {
@@ -618,6 +620,7 @@ export function mapTransactionIntentToSdkIntent(
           to,
           record: records[0],
           program_id: txIntent.data.programId,
+          ...(txIntent.data.merkleProof && { merkle_proof: txIntent.data.merkleProof }),
         };
       }
 
@@ -627,6 +630,7 @@ export function mapTransactionIntentToSdkIntent(
         to,
         records,
         program_id: txIntent.data.programId,
+        ...(txIntent.data.merkleProof && { merkle_proof: txIntent.data.merkleProof }),
       };
     }
     default: {
@@ -827,6 +831,11 @@ export function createTransactionIntent({
                 commitment,
                 ...(tokenAccount && { tokenAccount }),
               }),
+          }),
+          ...(tokenAccount.token.tokenType === "arc22" && {
+            // FIXME: replace once we have ADR decision
+            merkleProof:
+              "[ { siblings: [ 0field, 1field, 2field, 3field, 4field, 5field, 6field, 7field, 8field, 9field, 10field, 11field, 12field, 13field, 14field, 15field ], leaf_index: 0u32 }, { siblings: [ 0field, 1field, 2field, 3field, 4field, 5field, 6field, 7field, 8field, 9field, 10field, 11field, 12field, 13field, 14field, 15field ], leaf_index: 1u32 } ]",
           }),
         },
       };

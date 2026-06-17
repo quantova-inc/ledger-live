@@ -97,6 +97,7 @@ type TransferTokenPrivateIntent =
       to: string;
       record: AleoDecryptedRecordResponse;
       program_id: string;
+      merkle_proof?: string;
     }
   | {
       type: `transfer_token_private_${number}`;
@@ -104,6 +105,7 @@ type TransferTokenPrivateIntent =
       to: string;
       records: AleoDecryptedRecordResponse[];
       program_id: string;
+      merkle_proof?: string;
     };
 
 type TransferTokenPrivateToPublicIntent =
@@ -113,6 +115,7 @@ type TransferTokenPrivateToPublicIntent =
       to: string;
       record: AleoDecryptedRecordResponse;
       program_id: string;
+      merkle_proof?: string;
     }
   | {
       type: `transfer_token_private_to_public_${number}`;
@@ -120,6 +123,7 @@ type TransferTokenPrivateToPublicIntent =
       to: string;
       records: AleoDecryptedRecordResponse[];
       program_id: string;
+      merkle_proof?: string;
     };
 
 export type Intent =
