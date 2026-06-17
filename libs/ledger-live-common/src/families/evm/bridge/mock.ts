@@ -167,6 +167,8 @@ const accountBridge: AccountBridge<Transaction> = {
   getSerializedAddressParameters,
   validateAddress,
   getEstimationRecipient: account => getEvmDummyAddress(account.currency.id),
+  assignFromAccountRaw,
+  assignToAccountRaw,
 };
 const currencyBridge: CurrencyBridge = {
   preload: () => Promise.resolve({}),
