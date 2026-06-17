@@ -9,6 +9,7 @@ import {
   SOLANA_USDC,
   SOLANA_VIRTUAL,
   SOLANA_TSLAX,
+  SOLANA_VIBECODOOR,
   WITHDRAWABLE_AMOUNT,
   initMSW,
   makeAccount,
@@ -24,7 +25,7 @@ import {
   TOKEN_PROGRAM_ID,
   TOKEN_2022_PROGRAM_ID,
 } from "@solana/spl-token";
-import { PublicKey } from "@solana/web3.js";
+import { Keypair, PublicKey } from "@solana/web3.js";
 import {
   PAYER,
   STAKE_ACCOUNT,
@@ -37,6 +38,7 @@ import { buildSigners } from "../signer";
 import { getBridges } from "../helpers";
 import { LiveConfig } from "@ledgerhq/live-config/LiveConfig";
 import type { TokenCurrency } from "@ledgerhq/types-cryptoassets";
+import { NotEnoughGas } from "@ledgerhq/errors";
 
 global.console = require("console");
 jest.setTimeout(100_000);
@@ -611,6 +613,87 @@ export const scenarioSolana: Scenario<GenericTransaction, Account> = {
   teardown: async () => {
     closeMSW?.();
     closeMSW = null;
+    await killAgave();
+  },
+};
+
+const INSUFFICIENT_SOL_AIRDROP = 0.00293516;
+
+let insufficientSolCloseMSW: (() => void) | null = null;
+
+export const scenarioInsufficientSolForVibeCodoor: Scenario<GenericTransaction, Account> = {
+  name: "Solana - Reject Vibecodoor transfer when SOL margin equals classic ATA rent + fee",
+  setup: async strategy => {
+    await spawnAgave();
+
+    setEnv("API_SOLANA_PROXY", "http://localhost:8899");
+
+    LiveConfig.setConfig({
+      config_currency_solana: {
+        type: "object",
+        default: {
+          status: { type: "active" },
+          token2022Enabled: true,
+          legacyOCMSMaxVersion: "1.8.0",
+        },
+      },
+    });
+
+    const signers = await buildSigners();
+    const { accountBridge, currencyBridge, getAddress } = await getBridges(strategy, signers);
+
+    const { address } = await getAddress("", {
+      path: "44'/501'/0'",
+      currency: SOLANA,
+      derivationMode: "solanaSub",
+    });
+
+    const account = makeAccount(address, SOLANA);
+
+    await airdrop(account.freshAddress, INSUFFICIENT_SOL_AIRDROP);
+    await airdrop(PAYER.publicKey.toBase58(), 5);
+    // PAYER funds the new Vibecodoor ATA, so the test account's spendable balance is
+    // unaffected by the SPL ops below.
+    await createSplAccount(account.freshAddress, SOLANA_VIBECODOOR, 5, "spl-token-2022");
+
+    insufficientSolCloseMSW = initMSW();
+
+    return {
+      account,
+      accountBridge,
+      currencyBridge,
+    };
+  },
+  getTransactions: (address, strategy) => {
+    const parentAccountId = `js:2:solana:${address}:solanaSub`;
+    const vibecodoorSubAccountId = computeSubAccountId(
+      parentAccountId,
+      address,
+      SOLANA_VIBECODOOR,
+      TOKEN_2022_PROGRAM_ID,
+      strategy,
+    );
+
+    // A fresh keypair guarantees no existing Vibecodoor ATA on the local
+    // validator, so the transfer must include ATA-creation rent in its required
+    // SOL.
+    const freshRecipient = Keypair.generate().publicKey.toBase58();
+
+    const rejectVibecodoorTransfer: SolanaScenarioTransaction = {
+      name: "Send 1 Vibecodoor to fresh recipient with spendable == classic ATA rent + fee",
+      amount: new BigNumber(1),
+      recipient: freshRecipient,
+      subAccountId: vibecodoorSubAccountId,
+      expectErrors: errors => {
+        expect(errors.gasPrice).toBeInstanceOf(NotEnoughGas);
+      },
+    };
+
+    return [rejectVibecodoorTransfer];
+  },
+  teardown: async () => {
+    insufficientSolCloseMSW?.();
+    insufficientSolCloseMSW = null;
     await killAgave();
   },
 };

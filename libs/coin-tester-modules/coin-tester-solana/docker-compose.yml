@@ -17,6 +17,7 @@ services:
     # CWIF: `spl-token create-token --decimals 2 --mint-authority GP9eo3dqHU3e7kGVvqNVzLym7BsTLTfmkuhEr6vqh6TQ --transfer-fee-basis-points 400 --transfer-fee-maximum-fee 99999999999999900 --program-2022 -ul`
     # VIRTUAL: `spl-token create-token --decimals 9 --mint-authority GP9eo3dqHU3e7kGVvqNVzLym7BsTLTfmkuhEr6vqh6TQ -ul`
     # TSLAX: `spl-token create-token --decimals 8 --mint-authority GP9eo3dqHU3e7kGVvqNVzLym7BsTLTfmkuhEr6vqh6TQ --program-2022 -ul`
+    # Vibecodoor: `spl-token create-token --decimals 6 --mint-authority GP9eo3dqHU3e7kGVvqNVzLym7BsTLTfmkuhEr6vqh6TQ --program-2022 -ul` (no extensions; reuses the production mint address Aj1mSpD4vJDN5r3xptnHsjHQgGWDLge8bRQi2W6pump for the ATA-rent-vs-fee regression test)
     # Tokens with random mint addresses but controllable mint authority are created. Store their account as JSON with `solana account --output json <token_address> -ul` and update the token address
     # with whatever token account imported in the test validator.
     # Note: These commands need an up-and-running test validator node. By precomputing those files we avoid the burden of having to create multiple instances.
@@ -26,4 +27,5 @@ services:
         --account 7atgF8KQo4wJrD5ATGX7t1V2zVvykPJbFfNeVf1icFv1 /ledger/cwif.json
         --account 3iQL8BFS2vE7mww4ehAqQHAsbmRNCrPxizWAT2Zfyr9y /ledger/virtual.json
         --account XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB /ledger/tslax.json
+        --account Aj1mSpD4vJDN5r3xptnHsjHQgGWDLge8bRQi2W6pump /ledger/vibecodoor.json
         --reset

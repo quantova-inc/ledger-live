@@ -67,6 +67,19 @@ export const SOLANA_TSLAX: TokenCurrency = {
   units: [{ name: "TSLAx", code: "TSLAx", magnitude: 8 }],
 };
 
+export const SOLANA_VIBECODOOR: TokenCurrency = {
+  type: "TokenCurrency",
+  id: "solana/spl/the_vibecodoor_aj1mspd4vjdn5r3xptnhsjhqggwdlge8brqi2w6pump",
+  contractAddress: "Aj1mSpD4vJDN5r3xptnHsjHQgGWDLge8bRQi2W6pump",
+  parentCurrencyId: SOLANA.id,
+  tokenType: "spl",
+  name: "The Vibecodoor",
+  ticker: "Vibecodoor",
+  delisted: false,
+  disableCountervalue: false,
+  units: [{ name: "Vibecodoor", code: "Vibecodoor", magnitude: 6 }],
+};
+
 setupMockCryptoAssetsStore({
   findTokenByAddressInCurrency: async (address: string, currencyId: string) => {
     if (currencyId !== "solana") return undefined;
@@ -83,6 +96,9 @@ setupMockCryptoAssetsStore({
     if (normalizedAddress === SOLANA_TSLAX.contractAddress.toLowerCase()) {
       return SOLANA_TSLAX;
     }
+    if (normalizedAddress === SOLANA_VIBECODOOR.contractAddress.toLowerCase()) {
+      return SOLANA_VIBECODOOR;
+    }
     return undefined;
   },
   findTokenById: async (id: string) => {
@@ -90,6 +106,7 @@ setupMockCryptoAssetsStore({
     if (id === SOLANA_CWIF.id) return SOLANA_CWIF;
     if (id === SOLANA_VIRTUAL.id) return SOLANA_VIRTUAL;
     if (id === SOLANA_TSLAX.id) return SOLANA_TSLAX;
+    if (id === SOLANA_VIBECODOOR.id) return SOLANA_VIBECODOOR;
     return undefined;
   },
 });
@@ -338,6 +355,18 @@ export function initMSW(): () => void {
                 data: "0101900201010304800001f50406536f6c616e61050554534c4178060108073a100101112b5873446f5666716542756b78755a4857686476574842686745486a474e7374344d4c6f6471734a487a6f4212080b08021819160a0c",
                 signatures: {
                   prod: "30440220414e5c0aee703c64301a8fa54508e7b0ffc4f77bffeffd590c61215b36043aab02201f85a2d7ff0f7ec7e731545051f5a76097c7599f982e2e9f6e743487ef6a5cd5",
+                },
+              },
+              descriptor_exchange_app: { signatures: {} },
+            },
+          ]);
+        case "solana/spl/the_vibecodoor_aj1mspd4vjdn5r3xptnhsjhqggwdlge8brqi2w6pump": // Vibecodoor
+          return HttpResponse.json([
+            {
+              descriptor: {
+                data: "0101900201010304800001f50406536f6c616e61050a56696265636f646f6f720601060734100101112b416a316d53704434764a444e3572337870746e48736a4851674757444c6765386252516932573670756d7012020b0c",
+                signatures: {
+                  prod: "304402201c38e8405bfafb33973d8cbf16cb1764c52e792caf5ae19b6e397cab5d929c1a0220109ae10e2bfad6efbf17835809cb494d0b3c5fce720338ca164cb7c0e0ab4b48",
                 },
               },
               descriptor_exchange_app: { signatures: {} },

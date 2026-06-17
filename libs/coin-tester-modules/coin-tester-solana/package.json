@@ -59,6 +59,7 @@
   "dependencies": {
     "@ledgerhq/coin-tester": "workspace:^",
     "@ledgerhq/coin-solana": "workspace:^",
+    "@ledgerhq/errors": "workspace:^",
     "@ledgerhq/live-common": "workspace:^",
     "@ledgerhq/cryptoassets": "workspace:^",
     "@ledgerhq/ledger-wallet-framework": "workspace:^",

@@ -67,6 +67,12 @@ export type ScenarioTransaction<T extends TransactionCommon, A extends Account> 
    */
   expect?: (previousAccount: A, currentAccount: A) => void;
   /**
+   * @description assert that prepareTransaction produced the expected errors and skip signing/broadcast.
+   * When set, the framework stops after getTransactionStatus and invokes this callback
+   * instead of treating errors as a failure.
+   */
+  expectErrors?: (errors: Record<string, Error>) => void;
+  /**
    * FOR DEV ONLY
    * if you want to temporarily disable the expect for a transaction
    * You should push a transaction with a xexpect
@@ -182,6 +188,19 @@ export async function executeScenario<T extends TransactionCommon, A extends Acc
       console.log(" → ", "🧑‍🍳 ", chalk.bold("Prepared the transaction"), "✓");
 
       const status = await accountBridge.getTransactionStatus(scenarioAccount, transaction);
+
+      if (testTransaction.expectErrors) {
+        console.log(status.errors);
+        testTransaction.expectErrors(status.errors);
+        console.log(" → ", "🪲 ", chalk.bold("Expected status errors verified"), "✓");
+        await scenario.afterEach?.(scenarioAccount);
+        console.log("After each ✔️");
+        console.log(
+          chalk.green("Transaction:", chalk.bold(testTransaction.name), "completed  ✓"),
+        );
+        continue;
+      }
+
       if (Object.entries(status.errors).length) {
         throw new Error(
           `${testTransaction.name} transaction\nError in transaction status: ${JSON.stringify(status.errors, null, 3)}`,
