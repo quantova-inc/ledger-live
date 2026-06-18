@@ -17,7 +17,7 @@ import { registerTransportModules } from "~/renderer/live-common-setup";
 import { getLocalStorageEnvs } from "~/renderer/experimental";
 import "~/renderer/i18n/init";
 import { hydrateCurrency } from "~/renderer/bridge/cache";
-import { setupCryptoAssetsStore } from "~/config/bridge-setup";
+import { setupCryptoAssetsStore, setupSwapQuotesStore } from "~/config/bridge-setup";
 import { findCryptoCurrencyById } from "@ledgerhq/live-common/currencies/index";
 import {
   restoreTokensToCache,
@@ -142,6 +142,7 @@ async function init() {
   setupListeners(store.dispatch);
   setupRecentAddressesStore(store);
   setupCryptoAssetsStore(store);
+  setupSwapQuotesStore(store);
 
   // Feature flags: install the LiveConfig provider (serves non-feature `config_*` keys) and
   // point analytics at the Redux slice. The middleware (wired at store creation) drives the
