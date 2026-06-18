@@ -26,8 +26,6 @@ type CliCommand = ((
   userdataPath?: string,
   speculosAddress?: string,
 ) => Observable<unknown> | Promise<unknown> | string) & {
-  // Set by cache-aware command builders (cliCommandsUtils) to signal the command
-  // can be served from the pre-generated userdata cache without a live device.
   canUseGeneratedUserdata?: () => boolean;
 };
 
@@ -41,12 +39,6 @@ export type InitOptions = {
   userdata?: string;
   testedCurrencies?: string[];
   featureFlags?: PartialFeatures;
-  /**
-   * Setup-only tests (no device interaction in the test body) can skip launching
-   * Speculos when every CLI command is served from the pre-generated userdata
-   * cache. Mirrors the desktop fixture flag of the same name. No-op unless
-   * `E2E_GENERATED_USERDATA_DIR` is set and the cache holds the test's accounts.
-   */
   speculosForSetupOnly?: boolean;
 };
 
@@ -322,10 +314,6 @@ export class InitializationManager {
       speculosForSetupOnly,
     } = options;
 
-    // Setup-only tests whose every CLI command can be served from the pre-generated
-    // userdata cache don't need a device at all: skip the Speculos boot entirely
-    // (mirrors the desktop fixture's `speculosForSetupOnly`). cliCommandsOnApp always
-    // needs a device, so the skip only applies when there are none.
     const skipSpeculos =
       !!speculosForSetupOnly &&
       cliCommandsOnApp.length === 0 &&
@@ -333,9 +321,6 @@ export class InitializationManager {
       cliCommands.every(cmd => cmd.canUseGeneratedUserdata?.() ?? false);
 
     if (skipSpeculos) {
-      log.info(
-        "📦 [generated-userdata] Setup-only test: skipping Speculos boot (all CLI commands served from cache)",
-      );
       await executeCliCommands(cliCommands, userdataPath);
       await InitializationManager.finalizeSetup(userdataSpeculos, featureFlags);
       return;
@@ -382,7 +367,6 @@ export class InitializationManager {
     await InitializationManager.finalizeSetup(userdataSpeculos, featureFlags);
   }
 
-  // Load the seeded userdata into the app and apply (default + env + per-test) feature flags.
   private static async finalizeSetup(
     userdataSpeculos: string,
     featureFlags?: PartialFeatures,
