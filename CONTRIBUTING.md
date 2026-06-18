@@ -52,8 +52,13 @@ Use `pnpm commit` for an interactive prompt, or `pnpm commitlint --from <target-
 
 Every PR goes through four stages. **Open your PR as a Draft** and progress through the stages before requesting human review.
 
-```
-Draft ──► Stage 0: CI passes ──► Stage 1: SonarQube ──► Stage 2: Copilot review ──► Opened ──► Stage 3: Code owner review
+```mermaid
+flowchart LR
+    Draft --> S0[Stage 0\nCI passes]
+    S0 --> S1[Stage 1\nSonarQube]
+    S1 --> S2[Stage 2\nCopilot review]
+    S2 --> Opened
+    Opened --> S3[Stage 3\nCode owner review]
 ```
 
 ### Stage 0 — CI passes
