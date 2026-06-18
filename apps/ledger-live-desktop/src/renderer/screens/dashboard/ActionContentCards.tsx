@@ -2,7 +2,6 @@ import { Carousel } from "@ledgerhq/react-ui";
 import { ABTestingVariants } from "@ledgerhq/types-live";
 import React from "react";
 import styled from "styled-components";
-import { useRefreshAccountsOrderingEffect } from "~/renderer/actions/general";
 import { Card } from "~/renderer/components/Box";
 import useActionCards from "~/renderer/hooks/useActionCards";
 import ActionCard from "~/renderer/components/ContentCards/ActionCard";
@@ -16,8 +15,6 @@ const actionCardAnalyticsProps = { variant: ABTestingVariants.variantA };
 
 const ActionContentCards = () => {
   const { actionCards, onClick, onDismiss } = useActionCards();
-
-  useRefreshAccountsOrderingEffect({ onMount: true });
 
   const slides = actionCards.map((slide, index) => (
     <LogContentCardWrapper

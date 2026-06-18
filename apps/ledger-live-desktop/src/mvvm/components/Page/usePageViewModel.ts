@@ -12,8 +12,6 @@ export interface PageViewModelResult {
   readonly isScrollAtUpperBound: boolean;
   readonly isWallet40Enabled: boolean;
   readonly shouldDisplayWallet40MainNav: boolean;
-  readonly shouldDisplayBrazePlacement: boolean;
-  readonly pathname: string;
   readonly onClickScrollUp: () => void;
   readonly shouldRenderRightPanel: boolean;
 }
@@ -26,7 +24,6 @@ export const usePageViewModel = (): PageViewModelResult => {
   const {
     isEnabled: isWallet40Enabled,
     shouldDisplayWallet40MainNav,
-    shouldDisplayBrazePlacement,
     shouldDisplayAggregatedAssets,
   } = useWalletFeaturesConfig("desktop");
   const isRightPanelEnabled = useRightPanelVisibility();
@@ -93,8 +90,6 @@ export const usePageViewModel = (): PageViewModelResult => {
     isScrollAtUpperBound,
     isWallet40Enabled,
     shouldDisplayWallet40MainNav,
-    shouldDisplayBrazePlacement,
-    pathname,
     onClickScrollUp,
     shouldRenderRightPanel,
   };
