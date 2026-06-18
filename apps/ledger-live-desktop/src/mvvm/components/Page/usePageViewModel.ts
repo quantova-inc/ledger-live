@@ -1,6 +1,5 @@
 import { useCallback, useLayoutEffect, useState } from "react";
 import { useLocation } from "react-router";
-import { useRefreshAccountsOrderingEffect } from "~/renderer/actions/general";
 import { useWalletFeaturesConfig } from "@features/platform-feature-flags";
 import { SCROLL_UP_BUTTON_THRESHOLD, SCROLL_TO_TOP_EVENT } from "./constants";
 import { shouldDisplayRightPanel as isRightPanelPage } from "./utils";
@@ -37,13 +36,6 @@ export const usePageViewModel = (): PageViewModelResult => {
     isRightPanelPage(pathname, { shouldDisplayAggregatedAssets }) &&
     isRightPanelEnabled &&
     isSwapAvailableForRoute;
-
-  const shouldRefreshAccountsOrderingOnPortfolioOpen =
-    pathname === "/" && !shouldDisplayBrazePlacement;
-
-  useRefreshAccountsOrderingEffect({
-    onMount: shouldRefreshAccountsOrderingOnPortfolioOpen,
-  });
 
   // Callback ref to capture the scroller element
   const pageScrollerRef = useCallback((node: HTMLDivElement | null) => {

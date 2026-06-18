@@ -1,5 +1,6 @@
 import React from "react";
 import { render, screen } from "tests/testSetup";
+import { useRefreshAccountsOrderingEffect } from "~/renderer/actions/general";
 import { PageView } from "../PageView";
 
 // Only mock TopBar components to verify which one is rendered
@@ -17,12 +18,18 @@ jest.mock("~/renderer/actions/general", () => ({
   useRefreshAccountsOrderingEffect: jest.fn(),
 }));
 
+const mockedUseRefreshAccountsOrderingEffect = jest.mocked(useRefreshAccountsOrderingEffect);
+
 jest.mock("LLD/components/RightPanel", () => ({
   __esModule: true,
   default: () => null,
 }));
 
 describe("PageView - TopBar", () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
   const defaultProps = {
     pageScrollerRef: jest.fn(),
     isScrollUpButtonVisible: false,
@@ -69,5 +76,51 @@ describe("PageView - TopBar", () => {
 
     expect(screen.getByTestId("wallet40-topbar")).toBeVisible();
     expect(screen.queryByTestId("classic-topbar")).toBeNull();
+  });
+});
+
+describe("PageView - portfolio account ordering", () => {
+  const defaultProps = {
+    pageScrollerRef: jest.fn(),
+    isScrollUpButtonVisible: false,
+    isScrollAtUpperBound: true,
+    isWallet40Enabled: false,
+    shouldDisplayWallet40MainNav: false,
+    onClickScrollUp: jest.fn(),
+    shouldRenderRightPanel: false,
+  };
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it("refreshes accounts ordering on dashboard when Braze placement is disabled", () => {
+    render(
+      <PageView {...defaultProps} pathname="/" shouldDisplayBrazePlacement={false}>
+        <div>Test Content</div>
+      </PageView>,
+    );
+
+    expect(mockedUseRefreshAccountsOrderingEffect).toHaveBeenCalledWith({ onMount: true });
+  });
+
+  it("skips accounts ordering refresh on dashboard when Braze placement is enabled", () => {
+    render(
+      <PageView {...defaultProps} pathname="/" shouldDisplayBrazePlacement={true}>
+        <div>Test Content</div>
+      </PageView>,
+    );
+
+    expect(mockedUseRefreshAccountsOrderingEffect).not.toHaveBeenCalled();
+  });
+
+  it("skips accounts ordering refresh on non-portfolio routes", () => {
+    render(
+      <PageView {...defaultProps} pathname="/market" shouldDisplayBrazePlacement={false}>
+        <div>Test Content</div>
+      </PageView>,
+    );
+
+    expect(mockedUseRefreshAccountsOrderingEffect).not.toHaveBeenCalled();
   });
 });
