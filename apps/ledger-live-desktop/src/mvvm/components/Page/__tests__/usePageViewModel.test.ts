@@ -1,7 +1,18 @@
 import { act, renderHook, withFlagOverrides } from "tests/testSetup";
 import { useLocation } from "react-router";
+import { useRefreshAccountsOrderingEffect } from "~/renderer/actions/general";
+import { useRightPanelSwapAvailability } from "LLD/components/RightPanel/useRightPanelSwapAvailability";
 import { SCROLL_TO_TOP_EVENT } from "../constants";
 import { usePageViewModel } from "../usePageViewModel";
+
+jest.mock("~/renderer/actions/general", () => ({
+  ...jest.requireActual("~/renderer/actions/general"),
+  useRefreshAccountsOrderingEffect: jest.fn(),
+}));
+
+jest.mock("LLD/components/RightPanel/useRightPanelSwapAvailability", () => ({
+  useRightPanelSwapAvailability: jest.fn(() => true),
+}));
 
 jest.mock("react-router", () => ({
   ...jest.requireActual("react-router"),
@@ -9,6 +20,8 @@ jest.mock("react-router", () => ({
 }));
 
 const mockedUseLocation = jest.mocked(useLocation);
+const mockedUseRefreshAccountsOrderingEffect = jest.mocked(useRefreshAccountsOrderingEffect);
+const mockedUseRightPanelSwapAvailability = jest.mocked(useRightPanelSwapAvailability);
 const createLocation = (pathname: string) => ({
   pathname,
   search: "",
@@ -25,6 +38,39 @@ const wallet40WithRightPanelFlags = {
 describe("usePageViewModel", () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockedUseRightPanelSwapAvailability.mockImplementation(
+      pathname => pathname === "/analytics" || pathname.startsWith("/asset/"),
+    );
+  });
+
+  it("refreshes accounts ordering on dashboard when Braze placement is disabled", () => {
+    mockedUseLocation.mockReturnValue(createLocation("/"));
+    renderHook(() => usePageViewModel(), {
+      initialState: withFlagOverrides({
+        ...wallet40WithRightPanelFlags,
+        lwdWallet40: {
+          enabled: true,
+          params: { mainNavigation: true, brazePlacement: false },
+        },
+      }),
+    });
+
+    expect(mockedUseRefreshAccountsOrderingEffect).toHaveBeenCalledWith({ onMount: true });
+  });
+
+  it("skips accounts ordering refresh on dashboard when Braze placement is enabled", () => {
+    mockedUseLocation.mockReturnValue(createLocation("/"));
+    renderHook(() => usePageViewModel(), {
+      initialState: withFlagOverrides({
+        ...wallet40WithRightPanelFlags,
+        lwdWallet40: {
+          enabled: true,
+          params: { mainNavigation: true, brazePlacement: true },
+        },
+      }),
+    });
+
+    expect(mockedUseRefreshAccountsOrderingEffect).toHaveBeenCalledWith({ onMount: false });
   });
 
   it("computes shouldRenderRightPanel based on current pathname and feature flags", () => {

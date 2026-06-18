@@ -13,10 +13,8 @@ jest.mock("LLD/components/TopBar", () => ({
   default: () => <div data-testid="wallet40-topbar">Wallet40TopBar</div>,
 }));
 
-// Mock components that have complex dependencies
-jest.mock("~/renderer/screens/dashboard/ActionContentCards", () => ({
-  __esModule: true,
-  default: () => null,
+jest.mock("~/renderer/actions/general", () => ({
+  useRefreshAccountsOrderingEffect: jest.fn(),
 }));
 
 jest.mock("LLD/components/RightPanel", () => ({
