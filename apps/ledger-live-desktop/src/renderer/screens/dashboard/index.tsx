@@ -82,7 +82,6 @@ export default function DashboardPage() {
   const { shouldDisplayMarketBanner, isEnabled: isWallet40Enabled } =
     useWalletFeaturesConfig("desktop");
 
-  // Re-sorts accounts when the portfolio opens so balance-based ordering reflects the latest countervalues.
   useRefreshAccountsOrderingEffect({ onMount: true });
 
   return (
