@@ -30,7 +30,7 @@ import { MarketBanner as MarketBannerFeature } from "@features/flow-market-banne
 import Portfolio from "LLD/features/Portfolio";
 import { PerpsEntryPoint } from "LLD/features/Portfolio/components/PerpsEntryPoint";
 import BannerSection from "./components/Banners/BannerSection";
-import { usePortfolioAccountsOrderingRefresh } from "./hooks/usePortfolioAccountsOrderingRefresh";
+import { useRefreshAccountsOrderingEffect } from "~/renderer/actions/general";
 import { useAddressPoisoningOperationsFamilies } from "@ledgerhq/live-common/hooks/useAddressPoisoningOperationsFamilies";
 
 // This forces only one visible top banner at a time
@@ -82,7 +82,8 @@ export default function DashboardPage() {
   const { shouldDisplayMarketBanner, isEnabled: isWallet40Enabled } =
     useWalletFeaturesConfig("desktop");
 
-  usePortfolioAccountsOrderingRefresh();
+  // Re-sorts accounts when the portfolio opens so balance-based ordering reflects the latest countervalues.
+  useRefreshAccountsOrderingEffect({ onMount: true });
 
   return (
     <>
