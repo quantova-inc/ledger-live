@@ -22,7 +22,7 @@ export class EvmDelegateModal extends Modal {
     await this.rewardsInfoContinueButton.click();
   }
 
-  @step("Expect for validator list to be visible")
+  @step("Expect validator list to be visible")
   async expectValidatorListVisible() {
     await expect(this.validatorList).toBeVisible();
   }

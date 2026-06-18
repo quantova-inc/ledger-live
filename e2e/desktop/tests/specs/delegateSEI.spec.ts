@@ -30,8 +30,6 @@ test.describe("SEI EVM Native Staking - Delegate flow", () => {
       await app.mainNavigation.openTargetFromMainNavigation("accounts");
       await app.accounts.navigateToAccountByName(delegation.account.accountName);
 
-      // SEI EVM native staking uses the delegation empty-state CTA (not header stake-button,
-      // which is filtered out unless the currency is in stakePrograms.list).
       await app.evmDelegate.startFromEmptyState();
       await app.evmDelegate.continueFromRewardsInfo();
 
