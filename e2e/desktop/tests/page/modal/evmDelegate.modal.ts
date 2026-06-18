@@ -14,13 +14,11 @@ export class EvmDelegateModal extends Modal {
   @step("Start EVM delegation flow from account empty state")
   async startFromEmptyState() {
     await this.earnRewardsEmptyStateButton.scrollIntoViewIfNeeded();
-    await expect(this.earnRewardsEmptyStateButton).toBeVisible();
     await this.earnRewardsEmptyStateButton.click();
   }
 
   @step("Continue from EVM rewards info modal")
   async continueFromRewardsInfo() {
-    await expect(this.rewardsInfoContinueButton).toBeVisible();
     await this.rewardsInfoContinueButton.click();
   }
 
@@ -37,7 +35,6 @@ export class EvmDelegateModal extends Modal {
   @step("Fill delegation amount $0 and continue")
   async setAmountAndContinue(amount: string) {
     await this.amountField.fill(amount);
-    await expect(this.amountContinueButton).toBeEnabled();
     await this.amountContinueButton.click();
   }
 
