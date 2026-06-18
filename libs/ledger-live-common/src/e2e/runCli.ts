@@ -132,7 +132,6 @@ export function isRetryableError(message: string): boolean {
     /socket hang up/i,
     /timeout/i,
     /replacement transaction underpriced/i,
-    /-32000/,
     /nonce too low/i,
     /not confirmed within/i,
   ];
