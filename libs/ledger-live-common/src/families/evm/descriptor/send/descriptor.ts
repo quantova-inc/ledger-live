@@ -15,6 +15,14 @@ function getMaxFeeFromGasOption(maxFeePerGas: unknown, gasPrice: unknown): BigNu
   return new BigNumber(0);
 }
 
+function hasDistinctGasOptions(gasOptions: unknown): boolean {
+  if (!isRecord(gasOptions)) return false;
+  const values = Object.values(gasOptions);
+  if (values.length === 0) return false;
+  const firstValue = JSON.stringify(values[0]);
+  return values.slice(1).some(value => JSON.stringify(value) !== firstValue);
+}
+
 export const evmSendDescriptor: SendDescriptor = {
   inputs: {
     recipientSupportsDomain: true,
@@ -23,6 +31,16 @@ export const evmSendDescriptor: SendDescriptor = {
     hasPresets: true,
     hasCustom: true,
     presets: {
+      bridgeEstimationFallbackPresetIds: EVM_STRATEGIES,
+      allowZeroAmountBridgeEstimation: true,
+      stability: {
+        getValue: transaction => {
+          if (!isRecord(transaction)) return null;
+          const gasOptions = transaction.gasOptions;
+          return hasDistinctGasOptions(gasOptions) ? gasOptions : null;
+        },
+        buildPatch: (_transaction, value) => ({ gasOptions: value }),
+      },
       getOptions: transaction => {
         if (!isRecord(transaction)) {
           return [];

@@ -81,10 +81,12 @@ export function useNetworkFees({
     accountCurrency,
     transaction,
   );
-  const shouldForceBridgeEstimationForEvm =
-    hasFeePresets && transaction.family === "evm" && feePresetOptions.length === 0;
+  const bridgeEstimationFallbackPresetIds =
+    sendFeatures.getFeePresetBridgeEstimationFallbackIds(accountCurrency);
+  const shouldUseBridgeEstimationFallback =
+    hasFeePresets && bridgeEstimationFallbackPresetIds.length > 0 && feePresetOptions.length === 0;
   const shouldEstimateFeePresets =
-    shouldEstimateFeePresetsWithBridge || shouldForceBridgeEstimationForEvm;
+    shouldEstimateFeePresetsWithBridge || shouldUseBridgeEstimationFallback;
 
   const feePresetFiatValues = useFeePresetFiatValues({
     account,
@@ -92,12 +94,16 @@ export function useNetworkFees({
     mainAccount,
     transaction,
     feePresetOptions,
-    fallbackPresetIds: shouldForceBridgeEstimationForEvm ? ["slow", "medium", "fast"] : undefined,
+    fallbackPresetIds: shouldUseBridgeEstimationFallback
+      ? bridgeEstimationFallbackPresetIds
+      : undefined,
     counterValueCurrency,
     fiatUnit,
     locale,
     enabled: hasFeePresets,
     shouldEstimateWithBridge: shouldEstimateFeePresets,
+    allowZeroAmountEstimation:
+      sendFeatures.allowsZeroAmountFeePresetBridgeEstimation(accountCurrency),
   });
 
   const updateTransactionWithPatch = useCallback(

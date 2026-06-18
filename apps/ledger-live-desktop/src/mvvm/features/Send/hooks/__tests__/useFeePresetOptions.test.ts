@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/consistent-type-assertions */
-import { BigNumber } from "bignumber.js";
 import { renderHook } from "tests/testSetup";
 import type { Transaction } from "@ledgerhq/live-common/generated/types";
 import { sendFeatures } from "@ledgerhq/live-common/bridge/descriptor/send/features";
@@ -8,25 +7,17 @@ import { useFeePresetOptions } from "../useFeePresetOptions";
 jest.mock("@ledgerhq/live-common/bridge/descriptor/send/features", () => ({
   sendFeatures: {
     getFeePresetOptions: jest.fn(() => []),
+    getFeePresetOptionsStability: jest.fn(() => null),
   },
 }));
 
 const mockedSendFeatures = jest.mocked(sendFeatures);
 
-function createEvmTransaction(params: {
-  gasLimit: BigNumber;
-  gasOptions: Record<string, unknown>;
-}): Transaction {
+function createTransaction(params?: { presetSource?: unknown }): Transaction {
   return {
-    family: "evm",
-    type: 2,
-    nonce: 1,
-    chainId: 1,
-    gasLimit: params.gasLimit,
-    mode: "send",
+    family: "test",
     recipient: "0xrecipient",
-    amount: new BigNumber(0),
-    gasOptions: params.gasOptions,
+    presetSource: params?.presetSource,
   } as unknown as Transaction;
 }
 
@@ -35,7 +26,7 @@ describe("useFeePresetOptions", () => {
     jest.clearAllMocks();
   });
 
-  it("passes through the transaction as-is when not EVM", () => {
+  it("passes through the transaction as-is when no stability config is provided", () => {
     const tx = { family: "bitcoin" } as unknown as Transaction;
 
     renderHook(() => useFeePresetOptions(undefined, tx));
@@ -43,25 +34,13 @@ describe("useFeePresetOptions", () => {
     expect(mockedSendFeatures.getFeePresetOptions).toHaveBeenCalledWith(undefined, tx);
   });
 
-  it("keeps the last distinct EVM gasOptions when current gasOptions are not distinct", () => {
-    const distinctGasOptions = {
-      slow: { maxFeePerGas: new BigNumber(1) },
-      medium: { maxFeePerGas: new BigNumber(2) },
-      fast: { maxFeePerGas: new BigNumber(3) },
-    };
-    const nonDistinctGasOptions = {
-      slow: { maxFeePerGas: new BigNumber(1) },
-      medium: { maxFeePerGas: new BigNumber(1) },
-      fast: { maxFeePerGas: new BigNumber(1) },
-    };
-
-    const tx1 = createEvmTransaction({
-      gasLimit: new BigNumber(21000),
-      gasOptions: distinctGasOptions,
-    });
-    const tx2 = createEvmTransaction({
-      gasLimit: new BigNumber(21000),
-      gasOptions: nonDistinctGasOptions,
+  it("keeps the last stable descriptor value when the current value is missing", () => {
+    const firstPresetSource = { slow: 1, medium: 2, fast: 3 };
+    const tx1 = createTransaction({ presetSource: firstPresetSource });
+    const tx2 = createTransaction({ presetSource: null });
+    mockedSendFeatures.getFeePresetOptionsStability.mockReturnValue({
+      getValue: transaction => (transaction as { presetSource?: unknown }).presetSource ?? null,
+      buildPatch: (_transaction, value) => ({ presetSource: value }),
     });
 
     const { rerender } = renderHook(({ tx }) => useFeePresetOptions(undefined, tx), {
@@ -70,18 +49,18 @@ describe("useFeePresetOptions", () => {
 
     expect(mockedSendFeatures.getFeePresetOptions).toHaveBeenCalledTimes(1);
     const firstCallTx = mockedSendFeatures.getFeePresetOptions.mock.calls[0]?.[1] as Transaction;
-    const firstCallTxWithGasOptions = firstCallTx as unknown as Transaction & {
-      gasOptions: Record<string, unknown>;
+    const firstCallTxWithPresetSource = firstCallTx as unknown as Transaction & {
+      presetSource: Record<string, unknown>;
     };
-    expect(firstCallTxWithGasOptions.gasOptions).toBe(distinctGasOptions);
+    expect(firstCallTxWithPresetSource.presetSource).toBe(firstPresetSource);
 
     rerender({ tx: tx2 });
 
     expect(mockedSendFeatures.getFeePresetOptions).toHaveBeenCalledTimes(2);
     const secondCallTx = mockedSendFeatures.getFeePresetOptions.mock.calls[1]?.[1] as Transaction;
-    const secondCallTxWithGasOptions = secondCallTx as unknown as Transaction & {
-      gasOptions: Record<string, unknown>;
+    const secondCallTxWithPresetSource = secondCallTx as unknown as Transaction & {
+      presetSource: Record<string, unknown>;
     };
-    expect(secondCallTxWithGasOptions.gasOptions).toBe(distinctGasOptions);
+    expect(secondCallTxWithPresetSource.presetSource).toBe(firstPresetSource);
   });
 });

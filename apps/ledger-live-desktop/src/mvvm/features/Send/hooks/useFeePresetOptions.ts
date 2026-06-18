@@ -4,8 +4,6 @@ import type { CryptoOrTokenCurrency } from "@ledgerhq/types-cryptoassets";
 import { sendFeatures } from "@ledgerhq/live-common/bridge/descriptor/send/features";
 import type { FeePresetOption as DescriptorFeePresetOption } from "@ledgerhq/live-common/bridge/descriptor/types";
 import isEqual from "lodash/isEqual";
-import { hasDistinctGasOptions } from "../utils/gas";
-import { isEvmTransaction } from "../utils/isEvmTransaction";
 
 export type FeePresetOption = DescriptorFeePresetOption;
 
@@ -13,20 +11,21 @@ export function useFeePresetOptions(
   currency: CryptoOrTokenCurrency | undefined,
   transaction: Transaction,
 ): readonly FeePresetOption[] {
-  const lastValidGasOptionsRef = useRef<unknown>(null);
-  const isEvm = isEvmTransaction(transaction);
-  const currentGasOptions = isEvm ? transaction.gasOptions : null;
-  const hasDistinct = hasDistinctGasOptions(currentGasOptions);
+  const lastStableValueRef = useRef<unknown>(null);
+  const stability = useMemo(() => sendFeatures.getFeePresetOptionsStability(currency), [currency]);
+  const currentStableValue = stability?.getValue(transaction) ?? null;
 
-  if (isEvm && hasDistinct && !isEqual(lastValidGasOptionsRef.current, currentGasOptions)) {
-    lastValidGasOptionsRef.current = currentGasOptions;
+  if (currentStableValue !== null && !isEqual(lastStableValueRef.current, currentStableValue)) {
+    lastStableValueRef.current = currentStableValue;
   }
 
   const effectiveTransaction = useMemo(() => {
-    if (!isEvm) return transaction;
-    const gasOptions = hasDistinct ? currentGasOptions : lastValidGasOptionsRef.current;
-    return gasOptions ? { ...transaction, gasOptions } : transaction;
-  }, [currentGasOptions, hasDistinct, isEvm, transaction]);
+    if (!stability) return transaction;
+    const value = currentStableValue ?? lastStableValueRef.current;
+    if (value === null) return transaction;
+    const patch = stability.buildPatch(transaction, value);
+    return patch ? { ...transaction, ...patch } : transaction;
+  }, [currentStableValue, stability, transaction]);
 
   return useMemo(
     () => sendFeatures.getFeePresetOptions(currency, effectiveTransaction),

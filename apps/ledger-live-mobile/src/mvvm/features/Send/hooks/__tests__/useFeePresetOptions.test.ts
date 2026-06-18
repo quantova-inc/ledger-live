@@ -44,6 +44,7 @@ describe("useFeePresetOptions", () => {
     jest
       .mocked(sendFeatures.getFeePresetOptions)
       .mockReturnValue(mockPresets as ReturnType<typeof sendFeatures.getFeePresetOptions>);
+    jest.mocked(sendFeatures.getFeePresetOptionsStability).mockReturnValue(null);
   });
 
   describe("non-EVM transactions", () => {
@@ -97,6 +98,16 @@ describe("useFeePresetOptions", () => {
   });
 
   describe("EVM gasOptions caching", () => {
+    beforeEach(() => {
+      jest.mocked(sendFeatures.getFeePresetOptionsStability).mockReturnValue({
+        getValue: transaction => {
+          const gasOptions = (transaction as { gasOptions?: unknown }).gasOptions;
+          return gasOptions === identicalGasOptions ? null : gasOptions ?? null;
+        },
+        buildPatch: (_transaction, value) => ({ gasOptions: value }),
+      });
+    });
+
     it("uses cached distinct gasOptions when new ones are identical", () => {
       const { rerender } = renderHook(
         ({ gasOptions }: { gasOptions: unknown }) =>

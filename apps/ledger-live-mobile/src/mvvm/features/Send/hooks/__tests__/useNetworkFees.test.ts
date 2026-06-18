@@ -153,6 +153,8 @@ describe("useNetworkFees", () => {
       })),
     });
     sendFeatures.shouldEstimateFeePresetsWithBridge = jest.fn(() => false);
+    sendFeatures.getFeePresetBridgeEstimationFallbackIds = jest.fn(() => []);
+    sendFeatures.allowsZeroAmountFeePresetBridgeEstimation = jest.fn(() => false);
     sendFeatures.getFeeCurrencyAccountId = jest.fn(
       (_currency: unknown, transaction: { feeCurrencyAccountId?: string | null }) =>
         transaction?.feeCurrencyAccountId ?? null,
@@ -440,13 +442,17 @@ describe("useNetworkFees", () => {
     });
   });
 
-  describe("EVM fallback presets", () => {
-    it("calls useFeePresetFiatValues with fallbackPresetIds when hasFeePresets, evm family, and empty feePresetOptions", () => {
+  describe("descriptor fallback presets", () => {
+    it("calls useFeePresetFiatValues with fallbackPresetIds when the descriptor provides them and options are empty", () => {
       mockUseFeePresetOptions.mockReturnValue([]);
       mockUseFeePresetFiatValues.mockReturnValue({});
+      sendFeatures.getFeePresetBridgeEstimationFallbackIds.mockReturnValue([
+        "slow",
+        "medium",
+        "fast",
+      ]);
 
       const params = buildParams({
-        transaction: { family: "evm" } as Partial<Transaction>,
         uiConfig: { hasFeePresets: true },
       });
 
@@ -455,6 +461,7 @@ describe("useNetworkFees", () => {
       expect(mockUseFeePresetFiatValues).toHaveBeenCalledWith(
         expect.objectContaining({
           fallbackPresetIds: ["slow", "medium", "fast"],
+          shouldEstimateWithBridge: true,
         }),
       );
     });

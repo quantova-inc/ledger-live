@@ -90,6 +90,19 @@ export type FeePresetOption = Readonly<{
   disabled?: boolean;
 }>;
 
+export type FeePresetOptionsStabilityConfig = Readonly<{
+  /**
+   * Extracts the transaction value that must stay stable while fee presets are
+   * rendered. Returning `null` means the current transaction has no usable value.
+   */
+  getValue: (transaction: unknown) => unknown | null;
+  /**
+   * Builds the patch used to re-inject the last usable value before `getOptions`
+   * is called.
+   */
+  buildPatch: (transaction: unknown, value: unknown) => TransactionPatch | null;
+}>;
+
 /** Strategy option for coin control (i18n key resolved by the UI layer). */
 export type CoinControlPickingStrategyOption = Readonly<{
   value: number;
@@ -182,12 +195,26 @@ export type FeeDescriptor = {
      * to live in descriptors instead of UI-level `family` checks.
      */
     getOptions?: (transaction: unknown) => readonly FeePresetOption[];
+    /**
+     * Optional stabilizer for transaction-derived preset inputs that can briefly
+     * disappear while the transaction is being prepared again.
+     */
+    stability?: FeePresetOptionsStabilityConfig;
 
     /**
      * Whether fiat estimation for presets should be done via bridge estimation
      * (`prepareTransaction` + `getTransactionStatus`) instead of using `presetAmount` directly.
      */
     shouldEstimateWithBridge?: (transaction: unknown) => boolean;
+    /**
+     * Preset identifiers to estimate through the bridge when `getOptions` cannot
+     * return amounts yet (for example before prepared fee data is synced).
+     */
+    bridgeEstimationFallbackPresetIds?: readonly string[];
+    /**
+     * Allows bridge estimation even when the send amount is zero.
+     */
+    allowZeroAmountBridgeEstimation?: boolean;
   };
   /**
    * Configuration for custom fee inputs.

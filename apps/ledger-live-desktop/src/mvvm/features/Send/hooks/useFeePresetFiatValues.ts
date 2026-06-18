@@ -63,6 +63,7 @@ type Params = Readonly<{
   fiatUnit: Unit;
   enabled: boolean;
   shouldEstimateWithBridge: boolean;
+  allowZeroAmountEstimation: boolean;
 }>;
 
 async function estimateFiatValuesForPresets(params: {
@@ -124,6 +125,7 @@ export function useFeePresetFiatValues({
   fiatUnit,
   enabled,
   shouldEstimateWithBridge,
+  allowZeroAmountEstimation,
 }: Params): FeeFiatMap {
   const convertCountervalue = useCalculateCountervalueCallback({ to: counterValueCurrency });
   const [fiatByPreset, setFiatByPreset] = useState<FeeFiatMap>({});
@@ -183,7 +185,6 @@ export function useFeePresetFiatValues({
     shouldEstimateWithBridge,
   ]);
 
-  const allowZeroAmountEstimation = transaction.family === "evm";
   const hasAmountForEstimation = allowZeroAmountEstimation ? true : useAllAmount || amount.gt(0);
 
   const canEstimate =

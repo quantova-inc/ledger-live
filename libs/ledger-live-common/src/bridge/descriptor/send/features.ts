@@ -6,6 +6,7 @@ import type {
   CustomFeeConfig,
   FeeAssetsConfig,
   FeePresetOption,
+  FeePresetOptionsStabilityConfig,
   FlowEffect,
   SelfTransferPolicy,
   SendDescriptor,
@@ -39,6 +40,10 @@ export const sendFeatures = {
     const d = getSendDescriptor(currency);
     return d?.fees.presets?.getOptions?.(transaction) ?? [];
   },
+  getFeePresetOptionsStability: fromDescriptor(
+    d => d.fees.presets?.stability,
+    null as FeePresetOptionsStabilityConfig | null,
+  ),
   shouldEstimateFeePresetsWithBridge: (
     currency: CryptoOrTokenCurrency | undefined,
     transaction: unknown,
@@ -46,6 +51,14 @@ export const sendFeatures = {
     const d = getSendDescriptor(currency);
     return d?.fees.presets?.shouldEstimateWithBridge?.(transaction) ?? false;
   },
+  getFeePresetBridgeEstimationFallbackIds: fromDescriptor(
+    d => d.fees.presets?.bridgeEstimationFallbackPresetIds,
+    [] as readonly string[],
+  ),
+  allowsZeroAmountFeePresetBridgeEstimation: fromDescriptor(
+    d => d.fees.presets?.allowZeroAmountBridgeEstimation,
+    false,
+  ),
   getAmountEffects: fromDescriptor(d => d.amount?.effects, [] as readonly FlowEffect[]),
   getAmountExtraFields: fromDescriptor(
     d => d.amount?.extraFields,

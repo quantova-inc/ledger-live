@@ -403,6 +403,20 @@ describe("sendFeatures", () => {
     expect(sendFeatures.getAmountEffects(ethereum).map(e => e.id)).toEqual(["syncGasOptions"]);
   });
 
+  it("should expose fee preset bridge-estimation fallbacks from evm descriptor", () => {
+    const bitcoin = getCryptoCurrencyById("bitcoin");
+    const ethereum = getCryptoCurrencyById("ethereum");
+
+    expect(sendFeatures.getFeePresetBridgeEstimationFallbackIds(bitcoin)).toEqual([]);
+    expect(sendFeatures.allowsZeroAmountFeePresetBridgeEstimation(bitcoin)).toBe(false);
+    expect(sendFeatures.getFeePresetBridgeEstimationFallbackIds(ethereum)).toEqual([
+      "slow",
+      "medium",
+      "fast",
+    ]);
+    expect(sendFeatures.allowsZeroAmountFeePresetBridgeEstimation(ethereum)).toBe(true);
+  });
+
   it("should get memo type", () => {
     const solana = getCryptoCurrencyById("solana");
     expect(sendFeatures.getMemoType(solana)).toBe("text");
