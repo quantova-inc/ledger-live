@@ -1,92 +1,133 @@
-# Contributing
+# Contributing to Ledger Live
 
-:+1::tada: First off, thanks for taking the time to contribute! :tada::+1:
+Thanks for contributing. Please read this guide fully before opening a pull request — it describes the workflow the team has converged on for 2025/2026, including the AI-assisted stages that gate every PR.
 
-This file will guide you through the local setup and contains the guidelines you will need
-to follow to get your code merged.
+## Table of Contents
+
+1. [Disclaimer](#disclaimer)
+2. [Getting Started](#getting-started)
+3. [Branch & Commit Conventions](#branch--commit-conventions)
+4. [The PR Lifecycle](#the-pr-lifecycle)
+5. [Review Culture](#review-culture)
+6. [Changelogs](#changelogs)
+7. [Translations](#translations)
+8. [Developer Portal](#developer-portal)
 
 ## Disclaimer
 
-Regarding Ledger Applications (Ledger Live Desktop, Ledger Live Mobile) we are only accepting bugfixes for the moment.
-There is a good chance that we will reject feature based PRs based on the fact that they do not fit our roadmap or our long-term goals.
+For **Ledger Live Desktop and Mobile** we are currently accepting bug fixes and invited contributions only. Feature PRs that do not align with our roadmap or long-term goals will be closed without extensive review.
 
-## Guidelines
+## Getting Started
 
-### Important Steps
+1. Fork the repository and create your branch from `develop` (see [Branch naming](#branch-naming) below).
+2. Follow the main installation guide: <https://github.com/LedgerHQ/ledger-live#installation>
+3. Follow any additional setup steps for the specific package you are working on.
 
-**Before submitting a pull request, please make sure the following is done:**
+## Branch & Commit Conventions
 
-1. Fork the repository and create your branch from `develop` (check the git conventions for the naming of the branch).
-2. Follow the main installation steps. (https://github.com/LedgerHQ/ledger-live#installation)
-3. Follow additional installation steps depending on which package you want to contribute to.
-4. Make your changes.
-5. If you’ve fixed a bug or added code that should be tested, add tests!
-6. If needed, wait for the translations to be provided by the third party service.
-7. Add an entry to the changelog (`pnpm changeset`).
-8. Make sure that the code passes linter and type checks (`pnpm lint:fix` and `pnpm typecheck`).
-9. Make sure the code passes unit and end to end tests (`pnpm test`).
-10. Cleanup your branch - unless it contains merge commits (perform atomic commits, squash tiny commits…).
-11. Profit!
+### Branch naming
 
-### Git Conventions
+| Prefix | When to use |
+|--------|-------------|
+| `feat/` | Adding a new feature |
+| `bugfix/` | Fixing a bug |
+| `support/` | Refactors, tests, CI, tooling improvements |
 
-We use the following git conventions for the `ledger-live` monorepo.
+### Commit messages
 
-#### Branch naming
+We follow [Conventional Commits](https://www.conventionalcommits.org/) and enforce it with [commitlint](https://commitlint.js.org/).
 
-Depending on the purpose every git branch should be prefixed.
+Use `pnpm commit` for an interactive prompt, or `pnpm commitlint --from <target-branch>` to validate your branch.
 
-- `feat/` when adding a new feature to the application or library
-- `bugfix/` when fixing an existing bug
-- `support/` for any other changes (refactor, tests, improvements, CI…)
+### Rebase & merge strategy
 
-#### Changelogs
+**Always prefer rebasing** unless your branch contains merge commits from sub-features.
 
-We use [**changesets**](https://github.com/changesets/changesets) to handle the versioning of our libraries and apps. A detailed guide is available on the [**wiki**](https://github.com/LedgerHQ/ledger-live/wiki/Changesets).
+- Small, self-contained branches → rebase on `develop`.
+- Branches with cross-branch merges → merge `develop` into them to stay up to date.
 
-#### Commit message
+> ⚠️ Do **not** rebase a branch that is awaiting translations from Smartling.
 
-We use the standard [**Conventional Commits**](https://www.conventionalcommits.org/) specification and enforce it using [**commitlint**](https://commitlint.js.org/).
+## The PR Lifecycle
 
-You can use the `pnpm commit` prompt to ensure that your commit messages are valid, as well as the `pnpm commitlint --from <target branch>` command to check that every commit on your current branch are valid.
+Every PR goes through four stages. **Open your PR as a Draft** and progress through the stages before requesting human review.
 
-#### Rebase & Merge strategies
+```
+Draft ──► Stage 0: CI passes ──► Stage 1: SonarQube ──► Stage 2: Copilot review ──► Opened ──► Stage 3: Code owner review
+```
 
-The rule of thumb is to **always favour rebasing** as long as your branch does not contain merge commits.
+### Stage 0 — CI passes
 
-For instance:
+CI covers everything automated: lint, TypeScript checks, unit tests, and end-to-end tests.
 
-- bugfix branches that are small and self-contained should always get rebased on top of develop
-- feature branches that have merge commit from other branches (sub-features) should merge their target into them to be kept up to date
+- Run `pnpm lint:fix` and `pnpm typecheck` locally before pushing.
+- Make sure `pnpm test` passes (unit + e2e).
+- Wait for all required GitHub Actions to go green.
+- Fix any failing checks before moving on. Do not ask others to review a red PR.
+- Use this time to let AI agents (Copilot, your local assistant) iterate on the code.
 
-**⚠️ Important: do not rebase a branch that is waiting for translations from a third party service.**
+### Stage 1 — SonarQube
 
-### Pull Request Conventions
+SonarQube runs automatically on every PR and analyses code quality, security hotspots, and test coverage.
 
-#### Description
+- Address all SonarQube findings before proceeding: fix them, mark them as accepted technical debt with an explanation, or flag them as false positives.
+- Do not silently ignore findings — unaddressed issues block the review.
+- Aim for meaningful test coverage on new logic. 0 % is not acceptable.
 
-- Fill-in the PR template.
-- Write a full description of what your pull request is about and why it was needed.
-- Add some screenshots or videos if relevant.
-- _For Ledger Employees:_ Add the JIRA issue number to link the issue with the PR.
+See [`docs/contributing/sonarqube-guide.md`](docs/contributing/sonarqube-guide.md) for a walkthrough of the SonarQube UI and how to handle each finding type.
 
-### Workflow
+### Stage 2 — Copilot review (AI gate)
 
-- Github actions will trigger depending on which part of the codebase is impacted.
-- Your PR must pass the required CI actions.
-- Your PR must include a changelog (`pnpm changeset`).
+- Manually request a **Copilot** review from the Reviewers panel.
+- Read every Copilot comment and either address it or leave an explicit reply explaining why it does not apply.
+- All Copilot threads must be resolved before you proceed.
 
-### Translations
+> ✅ After completing stage 2, convert the PR from **Draft → Open**. This is the signal to code owners that the PR is ready for human review.
 
-We use a third party service called [**Smartling**](https://www.smartling.com/) to automate and manage translations for the Ledger Live applications (Desktop and Mobile).
+### Stage 3 — Code owner review
 
-**⚠️ Only add or edit translation files for the english language.**
+- Opening the PR (non-draft) automatically requests the relevant code owners via `CODEOWNERS`.
+- **Do not ping team channels** to ask for reviews. Every team has a daily duty to triage their incoming review requests — this replaces ad-hoc pinging.
+- If a team has not reviewed within **24 hours**, you may send a single polite nudge.
+- When a reviewer leaves feedback and you push a fix, **re-request their review** (GitHub "Re-request" button). Without this step they won't be notified.
+- If you receive an accidental review request for files you don't own (common after rebases), uncheck it — don't leave unwanted noise in teammates' queues.
 
-You can find these files at the following locations:
+#### Your daily review duty
 
-- Ledger Live Desktop: `apps/ledger-live-desktop/static/i18n/en/app.json`
-- Ledger Live Mobile: `apps/ledger-live-mobile/src/locales/en/common.json`
+Every developer should check their incoming review requests **at least once per day** (twice is better — morning and afternoon):
 
-### Developer Portal
+👉 [PRs waiting for my review](https://github.com/LedgerHQ/ledger-live/pulls?q=is%3Aopen+is%3Apr+review-requested%3A%40me+sort%3Aupdated-asc+-label%3AHODL+-label%3A%22do+not+review%22+draft%3Afalse)
 
-Ledger provides the tools and resources you need to build on top of our platform. They are accessible in the [Ledger Developer Portal](https://developers.ledger.com/).
+The more consistently everyone does this, the less individual pinging is needed, and the shorter review cycles become.
+
+## Review Culture
+
+- **Review the files you own.** Use GitHub's "Files changed" → "Viewed" filter to focus on files relevant to your team.
+- **A PR is only as ready as its worst stage.** If CI is red or Copilot feedback is unaddressed, it is not ready — move it back to Draft.
+- **Resolve before merging.** All review comments should be resolved or explicitly acknowledged before merge.
+- **PRs must have value.** Consider whether the change is worth the review cost before opening it. Close low-value or abandoned PRs rather than letting them accumulate.
+
+## Changelogs
+
+We use [changesets](https://github.com/changesets/changesets) for versioning. Run:
+
+```bash
+pnpm changeset
+```
+
+A changeset is **required** for any user-facing change or library API modification. See the [wiki](https://github.com/LedgerHQ/ledger-live/wiki/Changesets) for the full guide.
+
+## Translations
+
+We use [Smartling](https://www.smartling.com/) for automated translations.
+
+> ⚠️ **Only edit the English source files.** Never commit files for other locales.
+
+| App | English source file |
+|-----|---------------------|
+| Ledger Live Desktop | `apps/ledger-live-desktop/static/i18n/en/app.json` |
+| Ledger Live Mobile | `apps/ledger-live-mobile/src/locales/en/common.json` |
+
+## Developer Portal
+
+Tools and resources for building on Ledger are at the [Ledger Developer Portal](https://developers.ledger.com/).
