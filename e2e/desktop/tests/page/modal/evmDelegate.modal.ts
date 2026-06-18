@@ -24,14 +24,13 @@ export class EvmDelegateModal extends Modal {
     await this.rewardsInfoContinueButton.click();
   }
 
-  @step("Wait for the validator list to be visible")
-  async waitForValidatorListVisible() {
+  @step("Expect for validator list to be visible")
+  async expectValidatorListVisible() {
     await expect(this.validatorList).toBeVisible();
   }
 
   @step("Continue from the validator step (first validator is auto-selected)")
   async continueValidatorStep() {
-    await expect(this.delegateContinueButton).toBeEnabled();
     await this.delegateContinueButton.click();
   }
 

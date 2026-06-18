@@ -35,7 +35,7 @@ test.describe("SEI EVM Native Staking - Delegate flow", () => {
       await app.evmDelegate.startFromEmptyState();
       await app.evmDelegate.continueFromRewardsInfo();
 
-      await app.evmDelegate.waitForValidatorListVisible();
+      await app.evmDelegate.expectValidatorListVisible();
       await app.evmDelegate.continueValidatorStep();
       await app.evmDelegate.setAmountAndContinue(DELEGATION_AMOUNT);
 

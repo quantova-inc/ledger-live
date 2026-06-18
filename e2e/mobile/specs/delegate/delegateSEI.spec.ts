@@ -10,7 +10,7 @@ setEnv("DISABLE_TRANSACTION_BROADCAST", true);
 const DELEGATION_AMOUNT = "2";
 const delegation = new Delegate(Account.SEI_EVM_1, DELEGATION_AMOUNT, "first-available");
 
-const tmsLinks: string[] = [];
+const tmsLinks: string[] = ["B2CQA-5740"];
 const tags = [
   "@NanoSP",
   "@LNS",

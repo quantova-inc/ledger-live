@@ -1,4 +1,4 @@
-import { device, expect } from "detox";
+import { expect } from "detox";
 import { Step } from "jest-allure2-reporter/api";
 
 const FEE_ESTIMATION_TIMEOUT = 120000;
@@ -16,12 +16,7 @@ export default class EvmDelegatePage {
   @Step("Start EVM delegation flow from account quick actions")
   async startDelegate() {
     await waitForElementById(this.startStakeButtonId);
-    await device.disableSynchronization();
-    try {
-      await tapById(this.startStakeButtonId);
-    } finally {
-      await device.enableSynchronization();
-    }
+    await tapById(this.startStakeButtonId);
   }
 
   @Step("Wait for validator list to be visible")
@@ -31,17 +26,13 @@ export default class EvmDelegatePage {
 
   @Step("Select the first validator in the list")
   async selectFirstValidator() {
-    try {
-      await waitForElementByText(this.validatorName);
-      await tapById(this.validatorRowId);
-      if (await IsIdVisible(this.amountInputId)) {
-        return;
-      }
-      await tapByText(this.validatorName);
-      await waitForElementById(this.amountInputId);
-    } finally {
-      await device.enableSynchronization();
+    await waitForElementByText(this.validatorName);
+    await tapById(this.validatorRowId);
+    if (await IsIdVisible(this.amountInputId)) {
+      return;
     }
+    await tapByText(this.validatorName);
+    await waitForElementById(this.amountInputId);
   }
 
   @Step("Set delegation amount to {amount}")
