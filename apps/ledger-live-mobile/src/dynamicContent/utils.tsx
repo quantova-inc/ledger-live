@@ -1,5 +1,9 @@
 import { appendDeeplinkLocationIfDefined } from "@ledgerhq/live-common/deeplinks/index";
-import { parseOrder, sanitizeExtras } from "@ledgerhq/live-common/braze/contentCardExtras";
+import {
+  parseOrder,
+  sanitizeExtras,
+  buildContentCardTrackingProperties,
+} from "@ledgerhq/live-common/braze/contentCardExtras";
 import { Size } from "~/contentCards/cards/vertical/types";
 import { WidthFactor } from "~/contentCards/layouts/types";
 import {
@@ -21,7 +25,7 @@ import {
   LandingPageUseCase,
 } from "~/dynamicContent/types";
 
-export { parseOrder, sanitizeExtras };
+export { parseOrder, sanitizeExtras, buildContentCardTrackingProperties };
 
 export const getMobileContentCards = (array: BrazeContentCard[]) =>
   array.filter(elem => !elem.extras.platform || elem.extras.platform === "mobile");

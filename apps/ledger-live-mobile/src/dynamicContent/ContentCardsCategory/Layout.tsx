@@ -21,7 +21,7 @@ import {
   mapAsMediumSquareContentCard,
   mapAsBigSquareContentCard,
   mapAsHeroContentCard,
-  sanitizeExtras,
+  buildContentCardTrackingProperties,
 } from "~/dynamicContent/utils";
 import Carousel from "../../contentCards/layouts/carousel";
 import { WidthFactor } from "~/contentCards/layouts/types";
@@ -89,8 +89,11 @@ const Layout = ({ category, cards }: LayoutProps) => {
 
   const onCardClick = async (card: AnyContentCard, displayedPosition?: number) => {
     await trackContentCardEvent("contentcard_clicked", {
-      ...sanitizeExtras(card.extras),
-      page: card.location,
+      ...buildContentCardTrackingProperties({
+        cardExtras: card.extras,
+        categoryExtras: category.extras,
+        categoryLocation: category.location,
+      }),
       campaign: card.id,
       contentcard: card.title,
       type: category.cardsType,
@@ -109,8 +112,11 @@ const Layout = ({ category, cards }: LayoutProps) => {
 
   const onCardDismiss = (card: AnyContentCard, displayedPosition?: number) => {
     trackContentCardEvent("contentcard_dismissed", {
-      ...sanitizeExtras(card.extras),
-      page: card.location,
+      ...buildContentCardTrackingProperties({
+        cardExtras: card.extras,
+        categoryExtras: category.extras,
+        categoryLocation: category.location,
+      }),
       campaign: card.id,
       contentcard: card.title,
       type: category.cardsType,
@@ -176,7 +182,7 @@ const Layout = ({ category, cards }: LayoutProps) => {
         <LogContentCardWrapper
           id={item.props.metadata.id}
           displayedPosition={item.props.metadata.displayedPosition}
-          location={card?.location}
+          location={category.location ?? card?.location}
         >
           <Flex mx={6}>{item.component(item.props)}</Flex>
         </LogContentCardWrapper>

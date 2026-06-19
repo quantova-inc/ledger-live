@@ -5,7 +5,12 @@ import { track } from "~/analytics";
 import { setDismissedContentCard } from "~/actions/settings";
 import { trackingEnabledSelector } from "~/reducers/settings";
 import { localMobileCardsSelector, localWalletCardsSelector } from "~/reducers/dynamicContent";
-import { sanitizeExtras } from "~/dynamicContent/utils";
+import {
+  buildContentCardTrackingProperties,
+  findCategoryExtrasForCard,
+  isCategoryContentCardExtras,
+  resolveCategoryLocation,
+} from "@ledgerhq/live-common/braze/contentCardExtras";
 
 const isLocalCard = (
   cardId: string,
@@ -22,6 +27,7 @@ export const useBrazeContentCard = (mobileCards: Braze.ContentCard[]) => {
     [localWalletCards],
   );
   const mobileCardRef = useRef(mobileCards);
+  mobileCardRef.current = mobileCards;
   const dispatch = useDispatch();
 
   const logDismissCard = useCallback(
@@ -55,14 +61,17 @@ export const useBrazeContentCard = (mobileCards: Braze.ContentCard[]) => {
 
       const isLocal = isLocalCard(cardId, localMobileCards, localWalletCardIds);
 
-      if (isLocal) return;
+      if (isLocal || !card || isCategoryContentCardExtras(card.extras)) return;
 
       Braze.logContentCardImpression(cardId);
 
-      if (!card) return;
+      const categoryExtras = findCategoryExtrasForCard(card.extras, mobileCardRef.current);
       track("contentcard_impression", {
-        ...sanitizeExtras(card.extras),
-        page: card.extras.location,
+        ...buildContentCardTrackingProperties({
+          cardExtras: card.extras,
+          categoryExtras,
+          categoryLocation: resolveCategoryLocation(categoryExtras),
+        }),
         displayedPosition,
       });
     },
