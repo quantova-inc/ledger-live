@@ -10,7 +10,7 @@ setupEnvironment();
 
 beforeAll(
   async () => {
-    const port = await launchApp();
+    const port = await launchApp({ resetAppState: true });
     await device.reverseTcpPort(8081);
     await device.reverseTcpPort(port);
     await device.reverseTcpPort(52619); // To allow the android emulator to access the dummy app
@@ -24,16 +24,16 @@ afterAll(
     if (process.env.CI) {
       setEnv("DISABLE_TRANSACTION_BROADCAST", broadcastOriginalValue);
 
-      try {
-        if (await IsIdPresent(app.common.walletApiWebview, 500)) {
-          // workaround: open modular drawer blocks the portfolio deeplink - background app first
-          await device.sendToHome();
-          await app.portfolio.openViaDeeplink(5_000);
-        }
-        await device.terminateApp();
-      } catch (e) {
-        log.warn(`setup afterAll terminateApp failed: ${sanitizeError(e)}`);
-      }
+      //   try {
+      //     if (await IsIdPresent(app.common.walletApiWebview, 500)) {
+      //       // workaround: open modular drawer blocks the portfolio deeplink - background app first
+      //       await device.sendToHome();
+      //       await app.portfolio.openViaDeeplink(5_000);
+      //     }
+      //     await device.terminateApp();
+      //   } catch (e) {
+      //     log.warn(`setup afterAll terminateApp failed: ${sanitizeError(e)}`);
+      //   }
     }
 
     try {
