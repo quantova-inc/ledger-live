@@ -1,19 +1,24 @@
 import React from "react";
-import Main from "LLD/features/AnalyticsOptInPrompt/screens/VariantA/Main";
-import ManagePreferences from "LLD/features/AnalyticsOptInPrompt/screens/VariantA/ManagePreferences";
-import { ManagePreferencesFooter } from "LLD/features/AnalyticsOptInPrompt/screens/VariantA/ManagePreferences/components";
-import { MainFooter } from "LLD/features/AnalyticsOptInPrompt/screens/VariantA/Main/components";
-import useVariantA from "LLD/features/AnalyticsOptInPrompt/hooks/useVariantA";
+import Main from "LLD/features/AnalyticsOptInPrompt/screens/AnalyticsOptInScreen/Main";
+import ManagePreferences from "LLD/features/AnalyticsOptInPrompt/screens/AnalyticsOptInScreen/ManagePreferences";
+import { ManagePreferencesFooter } from "LLD/features/AnalyticsOptInPrompt/screens/AnalyticsOptInScreen/ManagePreferences/components";
+import { MainFooter } from "LLD/features/AnalyticsOptInPrompt/screens/AnalyticsOptInScreen/Main/components";
 import { EntryPoint } from "LLD/features/AnalyticsOptInPrompt/types/AnalyticsOptInPromptNavigator";
+import useAnalyticsConsentScreen from "../../hooks/useAnalyticsConsentScreen";
 
-interface VariantAProps {
+interface AnalyticsConsentScreenProps {
   onSubmit?: () => void;
   entryPoint: EntryPoint;
   step: number;
   setStep: (value: number) => void;
 }
 
-const VariantA = ({ onSubmit, entryPoint, step, setStep }: VariantAProps) => {
+const AnalyticsConsentScreen = ({
+  onSubmit,
+  entryPoint,
+  step,
+  setStep,
+}: AnalyticsConsentScreenProps) => {
   const {
     onManagePreferencesClick,
     handleShareAnalyticsChange,
@@ -21,7 +26,7 @@ const VariantA = ({ onSubmit, entryPoint, step, setStep }: VariantAProps) => {
     handlePreferencesChange,
     shouldWeTrack,
     handleOpenPrivacyPolicy,
-  } = useVariantA({
+  } = useAnalyticsConsentScreen({
     onSubmit,
     entryPoint,
     setStep,
@@ -47,4 +52,4 @@ const VariantA = ({ onSubmit, entryPoint, step, setStep }: VariantAProps) => {
   );
 };
 
-export default VariantA;
+export default AnalyticsConsentScreen;
