@@ -16,6 +16,16 @@ export default class MarketPage {
     getElementById(`market-quick-action-button-${action}`);
   marketListHeaderLeft = () => getElementById("market-list-header-left");
 
+  marketCategorySwitcherId = "market-screen-assets-category-switcher";
+  marketCategoryTabId = (value: string) => `${this.marketCategorySwitcherId}-${value}`;
+  headerBackButtonId = "navigation-header-back-button";
+
+  @Step("Go back from the market screen")
+  async goBack() {
+    await waitForElementById(this.headerBackButtonId);
+    await tapByIdAndExpectToDisappear(this.headerBackButtonId);
+  }
+
   @Step("Open market detail via deeplink")
   async openViaDeeplink(currencyId?: string) {
     await openDeeplink(currencyId ? `market/${currencyId}` : "market");
@@ -77,5 +87,16 @@ export default class MarketPage {
     await detoxExpect(this.marketFilterSortButton()).toBeVisible();
     await detoxExpect(this.marketFilterTimeButton()).toBeVisible();
     await detoxExpect(this.marketFilterCurrencyButton()).toBeVisible();
+  }
+
+  @Step("Expect category tab $0 to be visible")
+  async expectCategoryTabVisible(value: string) {
+    await waitForElementById(this.marketCategoryTabId(value));
+    await detoxExpect(getElementById(this.marketCategoryTabId(value))).toBeVisible();
+  }
+
+  @Step("Expect category tab $0 to be selected")
+  async expectCategorySelected(value: string) {
+    await this.expectCategoryTabVisible(value);
   }
 }
