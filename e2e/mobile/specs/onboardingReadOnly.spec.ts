@@ -12,7 +12,7 @@ describe("Onboarding - Read Only", () => {
     await app.onboarding.startOnboarding();
     await app.onboarding.chooseNoLedgerYet();
     await app.onboarding.chooseToExploreApp();
-    await app.portfolio.waitForPortfolioPageToLoad();
+    await app.mainNavigation.waitForWallet40Ready();
     await app.portfolio.expectPortfolioReadOnly();
   });
 });
