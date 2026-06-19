@@ -37,10 +37,6 @@ globalThis.webSocket = {
 globalThis.pendingCallbacks = new Map<string, { callback: (data: string) => void }>();
 
 export default async () => {
-  const speculosFirmwareLine = `SPECULOS_FIRMWARE_VERSION=${process.env.SPECULOS_FIRMWARE_VERSION ?? ""}\n`;
-  const existingEnvContent = await fs.readFile(ARTIFACT_ENV_PATH, "utf8").catch(() => "");
-  await fs.writeFile(ARTIFACT_ENV_PATH, speculosFirmwareLine + existingEnvContent);
-
   if (process.env.CI && process.env.SHARD_INDEX === "1") {
     try {
       await initDetox();
