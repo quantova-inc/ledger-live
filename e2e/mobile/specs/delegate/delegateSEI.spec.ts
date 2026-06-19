@@ -22,11 +22,11 @@ const tags = [
   "@family-evm",
 ];
 
-setTeamOwner(Team.COIN_INTEGRATION);
-tmsLinks.forEach(tmsLink => $TmsLink(tmsLink));
-tags.forEach(tag => $Tag(tag));
-
 describe("SEI EVM Native Staking - Delegate flow", () => {
+  setTeamOwner(Team.COIN_INTEGRATION);
+  tmsLinks.forEach(tmsLink => $TmsLink(tmsLink));
+  tags.forEach(tag => $Tag(tag));
+
   beforeAll(async () => {
     await app.init({
       speculosApp: AppInfos.SEI,
