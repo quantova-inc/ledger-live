@@ -4,4 +4,4 @@
 "live-mobile": minor
 ---
 
-Fix: add a check for minimume staking amount on solana
+Fix: add a check for minimum staking amount on solana
