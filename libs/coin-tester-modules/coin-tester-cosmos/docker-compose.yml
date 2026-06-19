@@ -5,46 +5,25 @@ services:
     build:
       context: .
       dockerfile: babylond.Dockerfile
-    command: ["0"]
+    # The tester-derived address to pre-fund at genesis (see entrypoint.sh).
+    # Set by scenarii/Babylon.ts on process.env before `compose up`. `:-` keeps
+    # `compose down` (teardown) quiet when it isn't set; the entrypoint's `:?`
+    # guard still enforces presence at container runtime.
+    environment:
+      - DEV_ADDRESS=${DEV_ADDRESS:-}
     ports:
       - "1317:1317"
       - "26657:26657"
       - "9090:9090"
-    volumes:
-      - testnet-data:/testnet
     healthcheck:
       # LCD `latest block` endpoint — only responds once the chain has produced
-      # a block, which requires both validators online and peered.
+      # a block, which the single validator does on its own within a few seconds.
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:1317/cosmos/base/tendermint/v1beta1/blocks/latest >/dev/null"]
       interval: 5s
       timeout: 10s
       retries: 24
       start_period: 30s
 
-  babylond-node1:
-    # Second validator. Shares the same image (built by the babylond service)
-    # and the same /testnet volume — node 0's init populates both nodes'
-    # genesis + config. No host port mapping; the scenario talks only to node 0.
-    platform: linux/amd64
-    image: coin-tester-babylond:latest
-    command: ["1"]
-    volumes:
-      - testnet-data:/testnet
-    depends_on:
-      - babylond
-    healthcheck:
-      # Node 1 needs its own LCD healthcheck so `compose up --wait` actually
-      # validates it — otherwise --wait treats a missing healthcheck as "ready
-      # the moment the container starts" and a fast exit slips through silently.
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:1317/cosmos/base/tendermint/v1beta1/blocks/latest >/dev/null"]
-      interval: 5s
-      timeout: 10s
-      retries: 24
-      # Node 1 idles until node 0 touches the init lock — give it room.
-      start_period: 60s
-
-volumes:
-  # Shared so node 0's init step (genesis copy + persistent_peers) is visible
-  # to node 1. killBabylond() runs `down --volumes`, so state is ephemeral
-  # across runs — each scenario sees a fresh chain.
-  testnet-data:
+# No named volume: a single node keeps its state in the container filesystem,
+# and `down --volumes` (killBabylond) discards the container — each run sees a
+# fresh chain from genesis.
