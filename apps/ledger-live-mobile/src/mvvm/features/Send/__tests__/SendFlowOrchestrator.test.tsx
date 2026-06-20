@@ -6,11 +6,14 @@ import { SEND_FLOW_STEP } from "@ledgerhq/live-common/flows/send/types";
 import type { SendFlowStep } from "@ledgerhq/live-common/flows/send/types";
 import type { StepRegistry } from "@ledgerhq/live-common/flows/wizard/types";
 import type { SendFlowConfig } from "../types";
-import * as useSendFlowStateModule from "../hooks/useSendFlowState";
 
 jest.mock("../hooks/useSendFlowState", () => ({
   useSendFlowBusinessLogic: jest.fn(),
 }));
+
+const { useSendFlowBusinessLogic: mockUseSendFlowBusinessLogic } = jest.requireMock(
+  "../hooks/useSendFlowState",
+);
 
 jest.mock("../context/SendFlowContext", () => ({
   SendFlowProvider: ({
@@ -33,6 +36,12 @@ jest.mock("../../FlowWizard/FlowStackNavigator", () => ({
     MockFlowStackNavigator(props);
     return <Text testID="flow-stack-navigator">FlowStackNavigator</Text>;
   },
+}));
+
+// Keep this unit test focused on orchestration: the real overlay host pulls in the whole Device
+// Intent Executor chain (expo-keep-awake, DMK, …) which this suite does not exercise.
+jest.mock("../components/SignatureOverlayHost", () => ({
+  SignatureOverlayHost: () => null,
 }));
 
 function createStepRegistry(): StepRegistry<SendFlowStep> {
@@ -84,9 +93,7 @@ describe("SendFlowOrchestrator", () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    (useSendFlowStateModule.useSendFlowBusinessLogic as jest.Mock).mockReturnValue(
-      mockBusinessContext,
-    );
+    mockUseSendFlowBusinessLogic.mockReturnValue(mockBusinessContext);
   });
 
   it("should render SendFlowProvider and FlowStackNavigator", () => {

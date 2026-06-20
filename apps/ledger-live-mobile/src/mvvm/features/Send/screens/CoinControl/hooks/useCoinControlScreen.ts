@@ -4,11 +4,9 @@ import {
 } from "@ledgerhq/live-common/flows/send/types";
 import type { Transaction, TransactionStatus } from "@ledgerhq/live-common/generated/types";
 import type { Account, AccountLike } from "@ledgerhq/types-live";
-import { useNavigation } from "@react-navigation/native";
 import { useCallback } from "react";
-import { ScreenName } from "~/const";
 import { useSendFlowActions, useSendFlowData } from "../../../context/SendFlowContext";
-import { SendFlowNavigationProp } from "../../../types";
+import { useSendSignature } from "../../../context/SendSignatureContext";
 
 export type CoinControlScreenViewModel =
   | { ready: false }
@@ -28,14 +26,14 @@ export type CoinControlScreenViewModel =
 export function useCoinControlScreen(): CoinControlScreenViewModel {
   const { state, uiConfig } = useSendFlowData();
   const { transaction: transactionActions, close } = useSendFlowActions();
-  const navigation = useNavigation<SendFlowNavigationProp>();
+  const { startSigning } = useSendSignature();
 
   const { account, parentAccount } = state.account;
   const { bridgePending, status, transaction } = state.transaction;
 
   const onReview = useCallback(() => {
-    navigation.navigate(ScreenName.SendFlowSignature);
-  }, [navigation]);
+    startSigning();
+  }, [startSigning]);
 
   const onGetFunds = useCallback(() => {
     close();

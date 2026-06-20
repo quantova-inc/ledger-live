@@ -8,6 +8,8 @@ import {
 
 import { FlowStackNavigator } from "../FlowWizard/FlowStackNavigator";
 import { SendFlowProvider } from "./context/SendFlowContext";
+import { SendSignatureProvider } from "./context/SendSignatureContext";
+import { SignatureOverlayHost } from "./components/SignatureOverlayHost";
 import { useSendFlowBusinessLogic } from "./hooks/useSendFlowState";
 import type { SendStepConfig, SendFlowConfig } from "./types";
 
@@ -50,14 +52,17 @@ export function SendFlowOrchestrator({
 
   return (
     <SendFlowProvider value={businessContext} onClose={onClose}>
-      <FlowStackNavigator<SendFlowStep, SendStepConfig>
-        stepRegistry={stepRegistry}
-        flowConfig={configuredFlowConfig}
-        getScreenName={getScreenName}
-        getScreenOptions={getScreenOptions}
-        onClose={onClose}
-      />
-      {children}
+      <SendSignatureProvider>
+        <FlowStackNavigator<SendFlowStep, SendStepConfig>
+          stepRegistry={stepRegistry}
+          flowConfig={configuredFlowConfig}
+          getScreenName={getScreenName}
+          getScreenOptions={getScreenOptions}
+          onClose={onClose}
+        />
+        <SignatureOverlayHost />
+        {children}
+      </SendSignatureProvider>
     </SendFlowProvider>
   );
 }

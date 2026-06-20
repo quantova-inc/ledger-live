@@ -17,6 +17,7 @@ import {
 import { ScreenName } from "~/const";
 import { broadcastLogger } from "~/datadog";
 import { useSendFlowActions, useSendFlowData } from "../../../context/SendFlowContext";
+import { useSendSignature } from "../../../context/SendSignatureContext";
 import type { SendFlowNavigationProp } from "../../../types";
 import { signTransactionIntentLWMDefinition } from "../intents/signTransactionIntent/intentLWMDefinition";
 
@@ -26,8 +27,9 @@ function normalizeError(error: unknown): Error {
 
 export function useSignatureViewModel() {
   const navigation = useNavigation<SendFlowNavigationProp>();
-  const { operation, status, close } = useSendFlowActions();
+  const { operation, status } = useSendFlowActions();
   const { state } = useSendFlowData();
+  const { stopSigning } = useSendSignature();
   const reduxDispatch = useDispatch();
 
   const { account, parentAccount, currency } = state.account;
@@ -64,8 +66,10 @@ export function useSignatureViewModel() {
   );
 
   const goToConfirmation = useCallback(() => {
+    // Dismiss the signature overlay before navigating so the destination screen does not re-host it.
+    stopSigning();
     navigation.replace(ScreenName.SendFlowConfirmation);
-  }, [navigation]);
+  }, [navigation, stopSigning]);
 
   const { request, finishWithError, onDeviceActionResult } = useSendFlowSignatureCore({
     account,
@@ -150,18 +154,14 @@ export function useSignatureViewModel() {
   // moves to the confirmation screen.
   const onIntentJobError = useCallback(() => {}, []);
 
-  // Explicit dismiss of the sheet (close button / backdrop) returns to the previous step.
+  // Explicit dismiss of the sheet (close button / backdrop) closes the overlay and leaves the user
+  // on the underlying review screen.
   const onUserCancel = useCallback(() => {
     if (isSigningCompletedRef.current) {
       return;
     }
-
-    if (navigation.canGoBack()) {
-      navigation.goBack();
-      return;
-    }
-    close();
-  }, [close, navigation]);
+    stopSigning();
+  }, [stopSigning]);
 
   return {
     account,
